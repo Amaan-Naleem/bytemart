@@ -1,0 +1,83 @@
+/* ==========================================================================
+   BYTEMART — account page
+   ========================================================================== */
+
+.account {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: var(--s-7);
+  align-items: start;
+  padding-block: var(--s-5) var(--s-8);
+}
+
+.account-nav { position: sticky; top: 78px; display: grid; gap: 1px; }
+.account-nav button {
+  text-align: left;
+  padding: var(--s-3) var(--s-4);
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+  border-left: 2px solid transparent;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.account-nav button:hover { color: var(--ink); }
+.account-nav button.is-on { color: var(--ink); border-left-color: var(--signal); background: var(--surface); }
+
+.account-head {
+  padding-block: var(--s-5) var(--s-4);
+  border-bottom: 1px solid var(--rule-2);
+}
+.account-head h1 { font-size: var(--t-2xl); }
+.account-head p { color: var(--ink-2); font-size: var(--t-sm); margin-top: var(--s-2); }
+
+.tab { display: none; }
+.tab.is-on { display: block; }
+
+/* ---------- Orders ---------- */
+.order-row {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: var(--s-4) var(--s-5);
+  margin-bottom: var(--s-3);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-4);
+  align-items: center;
+}
+.order-row__ref { font-family: var(--mono); font-size: var(--t-sm); }
+.order-row__meta { font-size: var(--t-xs); color: var(--ink-2); margin-top: 2px; }
+.order-row__right { text-align: right; display: grid; gap: var(--s-2); justify-items: end; }
+
+.pill {
+  font-family: var(--mono); font-size: var(--t-xs);
+  border: 1px solid var(--rule-2); border-radius: 999px;
+  padding: 2px 9px; color: var(--ink-2);
+}
+.pill--pending    { border-color: var(--warn); color: var(--warn); }
+.pill--processing { border-color: var(--signal); color: var(--signal); }
+.pill--shipped    { border-color: var(--signal); color: var(--signal); }
+.pill--delivered  { border-color: var(--live); color: var(--live); }
+.pill--cancelled  { border-color: var(--alert); color: var(--alert); }
+
+/* ---------- Addresses ---------- */
+.addr-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--s-4); }
+.addr-card {
+  border: 1px solid var(--rule); border-radius: var(--radius);
+  padding: var(--s-4); font-size: var(--t-sm);
+}
+.addr-card b { display: block; margin-bottom: var(--s-2); }
+.addr-card span { display: block; color: var(--ink-2); font-size: var(--t-xs); line-height: 1.6; }
+
+/* ---------- Details form ---------- */
+.detail-form { max-width: 420px; display: grid; gap: var(--s-4); }
+
+@media (max-width: 860px) {
+  .account { grid-template-columns: 1fr; }
+  .account-nav {
+    position: static;
+    grid-auto-flow: column;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--rule);
+  }
+  .account-nav button { border-left: 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .account-nav button.is-on { border-left: 0; border-bottom-color: var(--signal); }
+}

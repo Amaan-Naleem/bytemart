@@ -1,0 +1,139 @@
+/* ==========================================================================
+   BYTEMART — sign in, sign up, verify, staff sign in
+   A split board: the form on the left, a quiet technical panel on the right.
+   ========================================================================== */
+
+.auth {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.auth__form-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--s-7) clamp(1.5rem, 6vw, 5rem);
+  background: var(--paper);
+}
+.auth__inner { width: 100%; max-width: 380px; margin-inline: auto; }
+
+.auth__logo { margin-bottom: var(--s-8); display: inline-flex; }
+.auth h1 { font-size: var(--t-xl); margin-bottom: var(--s-2); }
+.auth__sub { color: var(--ink-2); font-size: var(--t-sm); margin-bottom: var(--s-6); }
+
+.auth__field { margin-bottom: var(--s-4); }
+.auth__field .field { width: 100%; }
+
+.pw-wrap { position: relative; }
+.pw-wrap .field { padding-right: 46px; }
+.pw-toggle {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 32px; height: 32px; display: grid; place-items: center;
+  color: var(--ink-3); border-radius: var(--radius);
+}
+.pw-toggle:hover { color: var(--ink); }
+.pw-toggle svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+
+.auth__row {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: var(--s-3); margin-bottom: var(--s-5); font-size: var(--t-sm);
+}
+.auth__row a { color: var(--signal); }
+.auth__row a:hover { text-decoration: underline; }
+
+.auth__alt { margin-top: var(--s-6); font-size: var(--t-sm); color: var(--ink-2); }
+.auth__alt a { color: var(--signal); }
+.auth__alt a:hover { text-decoration: underline; }
+
+.auth__back { margin-top: var(--s-7); font-size: var(--t-xs); }
+.auth__back a { color: var(--ink-3); }
+.auth__back a:hover { color: var(--ink); }
+
+/* Password strength — four segments, filled as rules are met */
+.pw-meter { display: flex; gap: 3px; margin-top: var(--s-2); }
+.pw-meter span {
+  height: 2px; flex: 1; background: var(--surface-3); border-radius: 1px;
+  transition: background 200ms var(--ease);
+}
+.pw-meter.l1 span:nth-child(-n+1) { background: var(--alert); }
+.pw-meter.l2 span:nth-child(-n+2) { background: var(--warn); }
+.pw-meter.l3 span:nth-child(-n+3) { background: var(--signal); }
+.pw-meter.l4 span { background: var(--live); }
+.pw-hint { font-size: var(--t-xs); color: var(--ink-3); margin-top: var(--s-2); }
+
+/* ---------- Right panel ---------- */
+.auth__aside {
+  background: var(--ink);
+  color: var(--paper);
+  padding: var(--s-7) clamp(1.5rem, 5vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s-6);
+  position: relative;
+  overflow: hidden;
+}
+.auth__aside::before {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px) 0 0 / 100% 38px,
+    linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px) 0 0 / 38px 100%;
+  pointer-events: none;
+}
+.auth__aside > * { position: relative; }
+.auth__aside h2 { color: var(--paper); font-size: var(--t-2xl); max-width: 16ch; }
+.auth__aside p { color: rgba(241, 242, 238, 0.68); font-size: var(--t-sm); max-width: 40ch; }
+
+.auth__stats {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid rgba(255,255,255,0.14);
+  border-left: 1px solid rgba(255,255,255,0.14);
+  max-width: 420px;
+}
+.auth__stats div {
+  padding: var(--s-4);
+  border-right: 1px solid rgba(255,255,255,0.14);
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+}
+.auth__stats dt { font-size: var(--t-xs); color: rgba(241,242,238,0.5); }
+.auth__stats dd { margin: 0; font-family: var(--mono); font-size: var(--t-base); color: var(--paper); }
+
+/* ---------- Verification code ---------- */
+.code-row { display: flex; gap: var(--s-3); margin-bottom: var(--s-5); }
+.code-row input {
+  width: 48px; height: 56px;
+  text-align: center;
+  font-family: var(--mono); font-size: var(--t-lg);
+  border: 1px solid var(--rule-2); border-radius: var(--radius);
+  background: var(--surface); color: var(--ink);
+}
+.code-row input:focus { outline: none; border-color: var(--signal); }
+
+/* ---------- Loading veil ---------- */
+.veil {
+  position: fixed; inset: 0; z-index: 300;
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  backdrop-filter: blur(3px);
+  display: grid; place-items: center;
+}
+.veil.hidden { display: none; }
+.veil__box { text-align: center; }
+.veil__bar {
+  width: 160px; height: 2px; background: var(--surface-3);
+  border-radius: 1px; overflow: hidden; margin: 0 auto var(--s-4);
+}
+.veil__bar::after {
+  content: ""; display: block; height: 100%; width: 40%;
+  background: var(--signal);
+  animation: slide 1.1s var(--ease) infinite;
+}
+@keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(350%); } }
+.veil p { font-family: var(--mono); font-size: var(--t-xs); color: var(--ink-2); }
+
+@media (max-width: 860px) {
+  .auth { grid-template-columns: 1fr; }
+  .auth__aside { display: none; }
+  .auth__form-side { min-height: 100vh; }
+}

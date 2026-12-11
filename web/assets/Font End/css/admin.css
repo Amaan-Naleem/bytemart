@@ -1,0 +1,166 @@
+/* ==========================================================================
+   BYTEMART — staff panel
+   Same spec-sheet system, tuned for density.
+   ========================================================================== */
+
+.admin { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
+
+/* ---------- Sidebar ---------- */
+.side {
+  background: var(--surface);
+  border-right: 1px solid var(--rule-2);
+  padding: var(--s-5) 0;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.side__logo { padding: 0 var(--s-5) var(--s-5); }
+.side__logo .logo { font-size: 1.1rem; }
+.side__tag {
+  display: block;
+  font-family: var(--mono); font-size: var(--t-xs);
+  color: var(--ink-3); margin-top: var(--s-1);
+}
+.side__group {
+  font-size: var(--t-xs); color: var(--ink-3);
+  padding: var(--s-4) var(--s-5) var(--s-2);
+}
+.side button {
+  width: 100%;
+  display: flex; align-items: center; gap: var(--s-3);
+  padding: var(--s-3) var(--s-5);
+  font-size: var(--t-sm); color: var(--ink-2);
+  border-left: 2px solid transparent;
+  text-align: left;
+  transition: color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.side button:hover { color: var(--ink); background: var(--surface-2); }
+.side button.is-on { color: var(--ink); border-left-color: var(--signal); background: var(--surface-2); }
+.side button svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.5; flex: none; }
+.side__foot { margin-top: auto; padding: var(--s-5); }
+
+/* ---------- Main ---------- */
+.admin-main { background: var(--paper); min-width: 0; }
+.admin-top {
+  height: 58px;
+  border-bottom: 1px solid var(--rule);
+  display: flex; align-items: center; gap: var(--s-4);
+  padding-inline: var(--s-6);
+  background: var(--surface);
+  position: sticky; top: 0; z-index: 20;
+}
+.admin-top h1 { font-size: var(--t-md); }
+.admin-top .right { margin-left: auto; display: flex; align-items: center; gap: var(--s-3); }
+
+.admin-body { padding: var(--s-6); }
+.view { display: none; }
+.view.is-on { display: block; }
+
+.view__head { margin-bottom: var(--s-6); }
+.view__head h2 { font-size: var(--t-xl); }
+.view__head p { color: var(--ink-2); font-size: var(--t-sm); margin-top: var(--s-2); }
+
+/* ---------- Stat tiles ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  border-top: 1px solid var(--rule-2);
+  border-left: 1px solid var(--rule-2);
+  margin-bottom: var(--s-7);
+}
+.stat {
+  background: var(--surface);
+  border-right: 1px solid var(--rule-2);
+  border-bottom: 1px solid var(--rule-2);
+  padding: var(--s-5);
+}
+.stat dt { font-size: var(--t-xs); color: var(--ink-3); margin-bottom: var(--s-2); }
+.stat dd {
+  margin: 0;
+  font-family: var(--mono); font-size: var(--t-xl);
+  letter-spacing: -0.02em; line-height: 1;
+}
+
+/* ---------- Tables ---------- */
+.table-wrap { border: 1px solid var(--rule-2); border-radius: var(--radius); background: var(--surface); overflow-x: auto; }
+table.data { width: 100%; border-collapse: collapse; min-width: 640px; }
+table.data th, table.data td {
+  text-align: left;
+  padding: var(--s-3) var(--s-4);
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--t-sm);
+  white-space: nowrap;
+}
+table.data th {
+  font-weight: 500; color: var(--ink-2); font-size: var(--t-xs);
+  background: var(--surface-2); position: sticky; top: 0;
+}
+table.data tbody tr:last-child td { border-bottom: 0; }
+table.data tbody tr:hover { background: var(--surface-2); }
+table.data td.num { font-family: var(--mono); }
+table.data td.wrap { white-space: normal; min-width: 220px; }
+.thumb-cell {
+  width: 40px; height: 40px; object-fit: contain;
+  background: var(--surface-2); border: 1px solid var(--rule); border-radius: 2px; padding: 3px;
+}
+
+select.field { padding: 0.4rem 0.5rem; font-size: var(--t-xs); }
+
+/* ---------- Forms ---------- */
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--radius);
+  padding: var(--s-6);
+  max-width: 880px;
+}
+.form-section + .form-section { margin-top: var(--s-7); padding-top: var(--s-6); border-top: 1px solid var(--rule); }
+.form-section h3 { font-size: var(--t-md); margin-bottom: var(--s-2); }
+.form-section > p { font-size: var(--t-sm); color: var(--ink-2); margin-bottom: var(--s-5); }
+
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+.fields .full { grid-column: 1 / -1; }
+
+/* Spec row editor */
+.spec-rows { display: grid; gap: var(--s-3); }
+.spec-row { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: var(--s-3); }
+.spec-row button {
+  width: 34px; border: 1px solid var(--rule-2); border-radius: var(--radius);
+  color: var(--ink-3);
+}
+.spec-row button:hover { color: var(--alert); border-color: var(--alert); }
+
+.drop {
+  border: 1px dashed var(--rule-2);
+  border-radius: var(--radius);
+  padding: var(--s-5);
+  text-align: center;
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.drop:hover { border-color: var(--signal); color: var(--ink); }
+.drop input { display: none; }
+.drop.has-file { border-style: solid; border-color: var(--live); color: var(--live); }
+
+.form-actions {
+  display: flex; gap: var(--s-3); align-items: center;
+  margin-top: var(--s-6); padding-top: var(--s-5); border-top: 1px solid var(--rule);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .admin { grid-template-columns: 1fr; }
+  .side {
+    position: static; height: auto; flex-direction: row;
+    overflow-x: auto; padding: 0; border-right: 0; border-bottom: 1px solid var(--rule-2);
+  }
+  .side__logo, .side__group, .side__foot { display: none; }
+  .side button { width: auto; white-space: nowrap; border-left: 0; border-bottom: 2px solid transparent; }
+  .side button.is-on { border-left: 0; border-bottom-color: var(--signal); }
+  .admin-body { padding: var(--s-4); }
+  .fields { grid-template-columns: 1fr; }
+  .spec-row { grid-template-columns: 1fr 1fr auto; }
+}

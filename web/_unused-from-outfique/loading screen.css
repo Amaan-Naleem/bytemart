@@ -1,0 +1,860 @@
+/*ofq profile sync loader*/
+
+/* ── Veil (fullscreen backdrop) ───────────────────────────────────── */
+.ofq-veil {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 6, 10, 0.72);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: ofqVeilIn 0.3s ease forwards;
+}
+
+.ofq-veil.is-gone {
+  animation: ofqVeilOut 0.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: none;
+}
+
+/* Floating blobs behind the pane */
+.ofq-veil::before,
+.ofq-veil::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  animation: ofqBlobDrift 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.ofq-veil::before {
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.28) 0%, transparent 70%);
+  top: 18%;
+  left: 14%;
+  animation-delay: 0s;
+}
+
+.ofq-veil::after {
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.22) 0%, transparent 70%);
+  bottom: 18%;
+  right: 14%;
+  animation-delay: -3s;
+}
+
+/* ── Stack (loader layout container) ──────────────────────────────── */
+.ofq-stack {
+  text-align: center;
+  color: white;
+  font-family: 'Syne', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  position: relative;
+  z-index: 1;
+  animation: ofqStackRise 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ── Pane (glass card containing the orb) ─────────────────────────── */
+.ofq-pane {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 26px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 1px 0 rgba(255, 255, 255, 0.15) inset;
+  animation: ofqPaneBreathe 2.8s ease-in-out infinite;
+}
+
+/* Rotating conic rim */
+.ofq-pane::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 32px;
+  background: conic-gradient(
+    from var(--ofq-rim-angle, 0deg),
+    transparent 0deg,
+    rgba(99, 102, 241, 0.7) 60deg,
+    rgba(236, 72, 153, 0.6) 120deg,
+    transparent 200deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  padding: 1px;
+  animation: ofqRimTurn 3s linear infinite;
+}
+
+@property {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* ── Orb (avatar + orbiting arcs wrapper) ─────────────────────────── */
+.ofq-orb {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ofq-orb__arc {
+  position: absolute;
+  inset: 0;
+  animation: ofqSpin 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.ofq-orb__arc--rev {
+  animation: ofqSpinBack 2.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.ofq-orb__arc circle {
+  fill: none;
+  stroke-linecap: round;
+}
+
+/* ── Disc (profile avatar circle) ─────────────────────────────────── */
+.ofq-disc {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(236, 72, 153, 0.3));
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+  box-shadow:
+    0 0 18px rgba(99, 102, 241, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  animation: ofqDiscBreathe 2s ease-in-out infinite;
+  z-index: 2;
+}
+
+.ofq-disc svg {
+  width: 24px;
+  height: 24px;
+  fill: rgba(255, 255, 255, 0.95);
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.5));
+}
+
+/* ── Chip (tiny sync indicator on avatar corner) ─────────────────── */
+.ofq-chip {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #ec4899);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(10, 8, 16, 0.9);
+  z-index: 3;
+  box-shadow: 0 0 10px rgba(236, 72, 153, 0.6);
+}
+
+.ofq-chip svg {
+  width: 10px;
+  height: 10px;
+  stroke: #fff;
+  stroke-width: 2.5;
+  fill: none;
+  animation: ofqSpin 1.5s linear infinite;
+}
+
+/* ── Success state (when update completes) ───────────────────────── */
+.ofq-pane.is-done .ofq-orb__arc {
+  animation-play-state: paused;
+  opacity: 0.15;
+  transition: opacity 0.4s;
+}
+
+.ofq-pane.is-done .ofq-disc {
+  animation: ofqDiscBurst 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.45), rgba(16, 185, 129, 0.45));
+  border-color: rgba(134, 239, 172, 0.55);
+  box-shadow: 0 0 26px rgba(34, 197, 94, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.ofq-pane.is-done .ofq-disc__user { display: none; }
+
+.ofq-pane.is-done .ofq-disc__tick {
+  display: block;
+  animation: ofqTickDraw 0.5s 0.15s ease-out both;
+}
+
+.ofq-pane.is-done .ofq-chip {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.ofq-disc__tick {
+  display: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.ofq-disc__tick path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+}
+
+/* ── Caption (status label) ───────────────────────────────────────── */
+.ofq-caption {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 12px;
+  animation: ofqCaptionGlow 2s ease-in-out infinite;
+  min-height: 18px;
+}
+
+/* ── Trio (three bouncing dots) ───────────────────────────────────── */
+.ofq-trio {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.ofq-trio span {
+  width: 5px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  animation: ofqTrioHop 1.2s ease-in-out infinite;
+}
+
+.ofq-trio span:nth-child(1) { animation-delay: 0s; }
+.ofq-trio span:nth-child(2) { animation-delay: 0.18s; }
+.ofq-trio span:nth-child(3) { animation-delay: 0.36s; }
+
+/* ── Rail (progress bar) ──────────────────────────────────────────── */
+.ofq-rail {
+  width: 150px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 18px;
+}
+
+.ofq-rail__fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #6366f1, #ec4899);
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(99, 102, 241, 0.8);
+  animation: ofqRailSweep 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* ── Keyframes ────────────────────────────────────────────────────── */
+@keyframes ofqSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ofqSpinBack {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes ofqVeilIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes ofqVeilOut {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(1.03); }
+}
+
+@keyframes ofqStackRise {
+  from { opacity: 0; transform: translateY(24px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes ofqBlobDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%      { transform: translate(20px, -30px) scale(1.05); }
+  66%      { transform: translate(-15px, 20px) scale(0.95); }
+}
+
+@keyframes ofqPaneBreathe {
+  0%, 100% { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255,255,255,0.04) inset; }
+  50%      { box-shadow: 0 8px 48px rgba(99, 102, 241, 0.22), 0 0 0 1px rgba(255,255,255,0.08) inset; }
+}
+
+@keyframes ofqRimTurn {
+  to { --ofq-rim-angle: 360deg; }
+}
+
+@keyframes ofqDiscBreathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 18px rgba(99, 102, 241, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 28px rgba(236, 72, 153, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+}
+
+@keyframes ofqDiscBurst {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.18); }
+  100% { transform: scale(1.05); }
+}
+
+@keyframes ofqTickDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes ofqCaptionGlow {
+  0%, 100% { opacity: 0.78; }
+  50%      { opacity: 1; }
+}
+
+@keyframes ofqTrioHop {
+  0%, 80%, 100% { transform: scale(0.7); opacity: 0.4; }
+  40%           { transform: scale(1.2); opacity: 1; background: rgba(255,255,255,0.9); }
+}
+
+@keyframes ofqRailSweep {
+  0%   { width: 0%;  margin-left: 0; }
+  50%  { width: 70%; margin-left: 0; }
+  100% { width: 0%;  margin-left: 150px; }
+}
+
+/* ── Flash toast (error + success notifications) ─────────────────── */
+.ofq-flash {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: rgba(255, 255, 255, 0.92);
+  padding: 13px 20px;
+  border-radius: 14px;
+  font-family: 'Syne', sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 10000;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  max-width: 90vw;
+  pointer-events: none;
+}
+
+.ofq-flash svg { flex-shrink: 0; }
+
+.ofq-flash--alert {
+  background: rgba(20, 10, 10, 0.88);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(239,68,68,0.15) inset;
+}
+.ofq-flash--alert svg { color: #f87171; }
+
+.ofq-flash--cheer {
+  background: rgba(10, 20, 14, 0.88);
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(34,197,94,0.15) inset;
+}
+.ofq-flash--cheer svg { color: #4ade80; }
+
+.ofq-flash.is-live {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/*ofq profile sync loader*/
+
+
+
+
+
+
+
+
+
+/*admin page loading screen*/ 
+/*ofq admin auth loader*/
+
+/* ── Vault (fullscreen backdrop) ──────────────────────────────────── */
+.ofq-vault {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 7, 14, 0.82);
+  backdrop-filter: blur(22px) saturate(1.5);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: ofqVaultIn 0.3s ease forwards;
+}
+
+.ofq-vault.is-sealed {
+  animation: ofqVaultOut 0.45s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: none;
+}
+
+/* Faint grid scan pattern — subtle tech feel */
+.ofq-vault::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.6) 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.6) 0%, transparent 70%);
+  pointer-events: none;
+  animation: ofqGridDrift 14s linear infinite;
+}
+
+/* Blue + cyan glow blobs */
+.ofq-vault::after {
+  content: '';
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
+  filter: blur(70px);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: ofqGlowPulse 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ── Column (loader layout container) ─────────────────────────────── */
+.ofq-column {
+  text-align: center;
+  color: white;
+  font-family: 'Syne', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  animation: ofqColumnRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ── Vault brand pill (small badge above shield) ──────────────────── */
+.ofq-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 100px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(186, 230, 253, 0.9);
+  margin-bottom: 22px;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+}
+
+.ofq-brand__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.9);
+  animation: ofqBrandBlink 1.4s ease-in-out infinite;
+}
+
+/* ── Console (glass card with shield) ─────────────────────────────── */
+.ofq-console {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 0 40px rgba(56, 189, 248, 0.12);
+  animation: ofqConsoleBreathe 3s ease-in-out infinite;
+  overflow: hidden;
+}
+
+/* Rotating conic rim — blue/cyan */
+.ofq-console::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 28px;
+  background: conic-gradient(
+    from var(--ofq-auth-angle, 0deg),
+    transparent 0deg,
+    rgba(56, 189, 248, 0.75) 50deg,
+    rgba(99, 102, 241, 0.6) 120deg,
+    transparent 200deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  padding: 1px;
+  animation: ofqAuthTurn 2.8s linear infinite;
+}
+
+@property {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* Horizontal scan line sweeping across the console */
+.ofq-console::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.85) 20%,
+    rgba(186, 230, 253, 1) 50%,
+    rgba(56, 189, 248, 0.85) 80%,
+    transparent 100%);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+  animation: ofqScanSweep 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ── Shield (center SVG crest) ────────────────────────────────────── */
+.ofq-shield {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.ofq-shield__ring {
+  position: absolute;
+  inset: 0;
+  animation: ofqShieldSpin 3s linear infinite;
+}
+
+.ofq-shield__ring circle {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.ofq-shield__ring--rev {
+  animation: ofqShieldSpinBack 4s linear infinite;
+}
+
+/* Shield crest body */
+.ofq-shield__crest {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.ofq-shield__crest svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.8));
+}
+
+.ofq-shield__crest .ofq-shield__body {
+  fill: url(#ofqShieldFill);
+  stroke: rgba(186, 230, 253, 0.9);
+  stroke-width: 1.5;
+}
+
+.ofq-shield__crest .ofq-shield__lock {
+  fill: rgba(255, 255, 255, 0.95);
+  animation: ofqLockPulse 1.6s ease-in-out infinite;
+}
+
+/* ── Granted (success) state ──────────────────────────────────────── */
+.ofq-console.is-granted .ofq-shield__ring {
+  animation-play-state: paused;
+  opacity: 0.2;
+  transition: opacity 0.4s;
+}
+
+.ofq-console.is-granted::after {
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.ofq-console.is-granted {
+  border-color: rgba(52, 211, 153, 0.55);
+  box-shadow:
+    0 8px 40px rgba(52, 211, 153, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+    0 0 50px rgba(52, 211, 153, 0.2);
+}
+
+.ofq-console.is-granted .ofq-shield__crest {
+  animation: ofqShieldBurst 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ofq-console.is-granted .ofq-shield__body {
+  fill: url(#ofqShieldFillOk);
+  stroke: rgba(167, 243, 208, 0.95);
+}
+
+.ofq-console.is-granted .ofq-shield__lock { display: none; }
+
+.ofq-console.is-granted .ofq-shield__tick {
+  display: block;
+  animation: ofqTickScribe 0.5s 0.18s ease-out both;
+}
+
+.ofq-shield__tick {
+  display: none;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ofq-shield__tick path {
+  stroke-dasharray: 26;
+  stroke-dashoffset: 26;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8));
+}
+
+/* ── Status (uppercase label) ─────────────────────────────────────── */
+.ofq-status {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 240, 0.95);
+  margin-bottom: 14px;
+  animation: ofqStatusGlow 2s ease-in-out infinite;
+  min-height: 17px;
+}
+
+/* ── Steps (auth checklist) ───────────────────────────────────────── */
+.ofq-steps {
+  display: flex;
+  gap: 10px;
+  margin-top: 2px;
+  margin-bottom: 18px;
+}
+
+.ofq-steps__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ofq-steps__dot.is-on {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.85), 0 0 18px rgba(56, 189, 248, 0.5);
+  transform: scale(1.15);
+}
+
+/* ── Meter (progress bar) ─────────────────────────────────────────── */
+.ofq-meter {
+  width: 170px;
+  height: 2px;
+  background: rgba(56, 189, 248, 0.12);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.ofq-meter__fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #38bdf8, #6366f1, #38bdf8);
+  background-size: 200% 100%;
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
+  animation: ofqMeterSweep 2s cubic-bezier(0.4, 0, 0.2, 1) infinite,
+             ofqMeterShift 3s linear infinite;
+}
+
+/* ── Footer (small helper text) ───────────────────────────────────── */
+.ofq-foot {
+  margin-top: 22px;
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.6);
+  font-weight: 500;
+}
+
+/* ── Keyframes ────────────────────────────────────────────────────── */
+@keyframes ofqShieldSpin     { to { transform: rotate(360deg);  } }
+@keyframes ofqShieldSpinBack { to { transform: rotate(-360deg); } }
+
+@keyframes ofqVaultIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ofqVaultOut {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(1.03); }
+}
+
+@keyframes ofqColumnRise {
+  from { opacity: 0; transform: translateY(28px) scale(0.94); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes ofqGridDrift {
+  from { background-position: 0 0, 0 0; }
+  to   { background-position: 44px 44px, 44px 44px; }
+}
+
+@keyframes ofqGlowPulse {
+  0%, 100% { opacity: 0.7; transform: translate(-50%, -50%) scale(1); }
+  50%      { opacity: 1;   transform: translate(-50%, -50%) scale(1.1); }
+}
+
+@keyframes ofqConsoleBreathe {
+  0%, 100% { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255,255,255,0.04) inset, 0 0 40px rgba(56, 189, 248, 0.12); }
+  50%      { box-shadow: 0 8px 48px rgba(56, 189, 248, 0.25), 0 0 0 1px rgba(56, 189, 248, 0.12) inset, 0 0 60px rgba(56, 189, 248, 0.22); }
+}
+
+@keyframes ofqAuthTurn { to { --ofq-auth-angle: 360deg; } }
+
+@keyframes ofqScanSweep {
+  0%   { top: -2px;   opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { top: 100%;   opacity: 0; }
+}
+
+@keyframes ofqLockPulse {
+  0%, 100% { transform: scale(1); opacity: 0.95; }
+  50%      { transform: scale(1.1); opacity: 1; }
+}
+
+@keyframes ofqShieldBurst {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.2); }
+  100% { transform: scale(1.08); }
+}
+
+@keyframes ofqTickScribe { to { stroke-dashoffset: 0; } }
+
+@keyframes ofqBrandBlink {
+  0%, 100% { opacity: 0.9; transform: scale(1); }
+  50%      { opacity: 1;   transform: scale(1.25); box-shadow: 0 0 14px rgba(56, 189, 248, 1); }
+}
+
+@keyframes ofqStatusGlow {
+  0%, 100% { opacity: 0.82; text-shadow: 0 0 8px rgba(56, 189, 248, 0.2); }
+  50%      { opacity: 1;    text-shadow: 0 0 14px rgba(56, 189, 248, 0.6); }
+}
+
+@keyframes ofqMeterSweep {
+  0%   { width: 0%;  margin-left: 0; }
+  50%  { width: 75%; margin-left: 0; }
+  100% { width: 0%;  margin-left: 170px; }
+}
+
+@keyframes ofqMeterShift {
+  to { background-position: -200% 0; }
+}
+
+/* ── Flash toast (error + granted notifications) ─────────────────── */
+.ofq-flash {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: rgba(255, 255, 255, 0.92);
+  padding: 13px 20px;
+  border-radius: 14px;
+  font-family: 'Syne', sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 10000;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  max-width: 90vw;
+  pointer-events: none;
+}
+
+.ofq-flash svg { flex-shrink: 0; }
+
+.ofq-flash--deny {
+  background: rgba(20, 10, 10, 0.9);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(239,68,68,0.15) inset;
+}
+.ofq-flash--deny svg { color: #f87171; }
+
+.ofq-flash--grant {
+  background: rgba(10, 20, 14, 0.9);
+  border: 1px solid rgba(34, 197, 94, 0.5);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(34,197,94,0.15) inset;
+}
+.ofq-flash--grant svg { color: #4ade80; }
+
+.ofq-flash.is-live {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/*ofq admin auth loader*/
