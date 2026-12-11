@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create an account — ByteMart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/Font End/css/core.css" />
+  <link rel="stylesheet" href="assets/Font End/css/auth.css" />
+</head>
+<body>
+
+<main class="auth">
+  <div class="auth__form-side">
+    <div class="auth__inner">
+      <a href="index.html" class="logo auth__logo"><span class="logo__mark"></span>ByteMart</a>
+
+      <h1>Create an account</h1>
+      <p class="auth__sub">It takes a minute and makes checkout and returns much quicker.</p>
+
+      <form id="signUpForm" novalidate>
+        <div class="auth__field">
+          <label class="label" for="fullname">Full name</label>
+          <input class="field" type="text" id="fullname" autocomplete="name" required />
+        </div>
+
+        <div class="auth__field">
+          <label class="label" for="email">Email</label>
+          <input class="field" type="email" id="email" autocomplete="email" required />
+          <p class="pw-hint">We send the verification code and your order updates here.</p>
+        </div>
+
+        <div class="auth__field">
+          <label class="label" for="password">Password</label>
+          <div class="pw-wrap">
+            <input class="field" type="password" id="password" autocomplete="new-password" required />
+            <button class="pw-toggle" type="button" data-toggle="password" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <div class="pw-meter" id="pwMeter"><span></span><span></span><span></span><span></span></div>
+          <p class="pw-hint" id="pwHint">At least 8 characters, with upper and lower case, a number and a symbol.</p>
+        </div>
+
+        <button class="btn btn--primary btn--block" type="submit">Create account</button>
+      </form>
+
+      <p class="auth__alt">Already registered? <a href="signIn.html">Sign in</a></p>
+      <p class="auth__back"><a href="index.html">&larr; Back to the shop</a></p>
+    </div>
+  </div>
+
+  <aside class="auth__aside">
+    <h2>Keep every receipt in one place.</h2>
+    <p>Your account holds order history, delivery addresses and the warranty start date for everything you have bought from us.</p>
+    <dl class="auth__stats">
+      <div><dt>Order history</dt><dd>Kept</dd></div>
+      <div><dt>Addresses</dt><dd>Saved</dd></div>
+      <div><dt>Wishlist</dt><dd>Synced</dd></div>
+      <div><dt>Stock alerts</dt><dd>Optional</dd></div>
+    </dl>
+  </aside>
+</main>
+
+<div class="veil hidden" id="loadingScreen">
+  <div class="veil__box"><div class="veil__bar"></div><p id="veilText">Creating your account</p></div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="assets/Font End/js/site.js"></script>
+<script src="assets/Back End/auth-common.js"></script>
+<script src="assets/Back End/signup.js"></script>
+</body>
+</html>

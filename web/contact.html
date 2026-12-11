@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — ByteMart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/Font End/css/core.css" />
+  <link rel="stylesheet" href="assets/Font End/css/content.css" />
+</head>
+<body>
+<div id="siteNav"></div>
+<div class="wrap">
+  <nav class="crumb"><a href="index.html">Home</a><span>/</span><span>Contact</span></nav>
+
+  <header class="content-head">
+    <h1>Talk to us</h1>
+    <p class="lede">Questions about an order, a part, or whether something will fit. We answer within one working day.</p>
+  </header>
+
+  <div class="contact-grid">
+    <dl class="fact-quad">
+      <div><dt>Email</dt><dd><a href="mailto:hello@bytemart.lk">hello@bytemart.lk</a></dd></div>
+      <div><dt>Phone</dt><dd>+94 11 234 5678</dd></div>
+      <div><dt>Shop</dt><dd>123 Galle Road, Colombo</dd></div>
+      <div><dt>Hours</dt><dd>Mon–Sat, 9am–6pm</dd></div>
+    </dl>
+
+    <form class="contact-form" onsubmit="event.preventDefault(); showToast('Thanks — we will reply within one working day.'); this.reset();">
+      <div class="fields2">
+        <div><label class="label" for="cName">Your name</label><input class="field" id="cName" required /></div>
+        <div><label class="label" for="cEmail">Email</label><input class="field" type="email" id="cEmail" required /></div>
+      </div>
+      <div><label class="label" for="cSubject">Subject</label><input class="field" id="cSubject" required /></div>
+      <div><label class="label" for="cMsg">Message</label><textarea class="field" id="cMsg" required placeholder="If this is about an order, include the BM reference."></textarea></div>
+      <button class="btn btn--primary" type="submit">Send message</button>
+    </form>
+  </div>
+</div>
+<div id="siteFoot"></div>
+<div class="toast" id="toast"></div>
+<script src="assets/Font End/js/site.js"></script>
+<script src="assets/Font End/js/chrome.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Order confirmed — ByteMart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/Font End/css/core.css" />
+  <link rel="stylesheet" href="assets/Font End/css/cart.css" />
+</head>
+<body>
+
+<div id="siteNav"></div>
+
+<div class="wrap">
+  <div class="confirm">
+    <div class="confirm__mark">&check;</div>
+    <h1 id="confirmTitle">Thank you — your order is in</h1>
+    <p class="confirm__ref" id="confirmRef"></p>
+
+    <div class="panel">
+      <h2>What you ordered</h2>
+      <div id="confirmItems"></div>
+      <div class="sum-row"><span>Subtotal</span><span id="cSubtotal"></span></div>
+      <div class="sum-row"><span>Delivery</span><span id="cShipping"></span></div>
+      <div class="sum-row sum-row--total"><span>Total</span><span id="cTotal"></span></div>
+    </div>
+
+    <div class="panel">
+      <h2>Delivery and payment</h2>
+      <p class="small muted" id="confirmAddress"></p>
+      <p class="small muted" style="margin-top:var(--s-3)" id="confirmPayment"></p>
+    </div>
+
+    <div style="display:flex;gap:var(--s-3);flex-wrap:wrap">
+      <a class="btn btn--primary" href="product.html">Keep shopping</a>
+      <a class="btn btn--ghost" href="my-profile.html">Track this order</a>
+    </div>
+  </div>
+</div>
+
+<div id="siteFoot"></div>
+<div class="toast" id="toast"></div>
+
+<script src="assets/Font End/js/site.js"></script>
+<script src="assets/Font End/js/chrome.js"></script>
+<script src="assets/Font End/js/order-confirmation.js"></script>
+</body>
+</html>

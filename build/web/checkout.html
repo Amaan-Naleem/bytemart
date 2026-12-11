@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout — ByteMart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/Font End/css/core.css" />
+  <link rel="stylesheet" href="assets/Font End/css/cart.css" />
+</head>
+<body>
+
+<div id="siteNav"></div>
+
+<div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="index.html">Home</a><span>/</span><a href="cart.html">Cart</a><span>/</span><span>Checkout</span>
+  </nav>
+
+  <div class="page-head">
+    <h1>Checkout</h1>
+    <p>Confirm where this is going and how you would like to pay.</p>
+  </div>
+
+  <div class="checkout-layout">
+    <main>
+      <section class="panel">
+        <h2>Delivery address</h2>
+        <div class="addr-list" id="addressList"><p class="muted small">Loading your addresses…</p></div>
+        <button class="btn btn--quiet" id="showAddrForm" style="margin-top:var(--s-4)">Add a new address</button>
+
+        <form id="addrForm" hidden style="margin-top:var(--s-4)">
+          <div class="form-grid">
+            <div><label class="label" for="afName">Full name</label><input class="field" id="afName" required /></div>
+            <div><label class="label" for="afPhone">Phone</label><input class="field" id="afPhone" required /></div>
+            <div class="full"><label class="label" for="afLine1">Address</label><input class="field" id="afLine1" required /></div>
+            <div class="full"><label class="label" for="afLine2">Apartment, floor (optional)</label><input class="field" id="afLine2" /></div>
+            <div><label class="label" for="afCity">City</label><input class="field" id="afCity" required /></div>
+            <div><label class="label" for="afPost">Postcode</label><input class="field" id="afPost" required /></div>
+          </div>
+          <label class="opt" style="margin-top:var(--s-3)">
+            <input type="checkbox" id="afDefault" /><span class="opt__box"></span><span>Use this as my default address</span>
+          </label>
+          <div style="display:flex;gap:var(--s-3);margin-top:var(--s-4)">
+            <button class="btn btn--primary" type="submit">Save address</button>
+            <button class="btn btn--ghost" type="button" id="cancelAddr">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Payment</h2>
+        <div class="pay-list">
+          <label class="pay is-on">
+            <input type="radio" name="pay" value="Cash on Delivery" checked />
+            <span>Cash on delivery<small>Pay the courier when it arrives.</small></span>
+          </label>
+          <label class="pay">
+            <input type="radio" name="pay" value="Bank Transfer" />
+            <span>Bank transfer<small>We send account details with the confirmation.</small></span>
+          </label>
+          <label class="pay">
+            <input type="radio" name="pay" value="Card" />
+            <span>Card<small>Demo only — this build does not take real card details.</small></span>
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <aside class="summary">
+      <h2>Order summary</h2>
+      <div id="summaryLines"></div>
+      <div class="sum-row"><span>Subtotal</span><span id="sumSubtotal">Rs. 0.00</span></div>
+      <div class="sum-row"><span>Delivery</span><span id="sumShipping">—</span></div>
+      <div class="sum-row sum-row--total"><span>Total</span><span id="sumTotal">Rs. 0.00</span></div>
+      <button class="btn btn--primary btn--block" id="placeOrder">Place order</button>
+      <p class="summary__note">You can cancel any order that has not yet shipped from your account page.</p>
+    </aside>
+  </div>
+</div>
+
+<div id="siteFoot"></div>
+<div class="toast" id="toast"></div>
+
+<script src="assets/Font End/js/site.js"></script>
+<script src="assets/Font End/js/chrome.js"></script>
+<script src="assets/Font End/js/checkout.js"></script>
+</body>
+</html>

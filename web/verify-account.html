@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verify your account — ByteMart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/Font End/css/core.css" />
+  <link rel="stylesheet" href="assets/Font End/css/auth.css" />
+</head>
+<body>
+
+<main class="auth">
+  <div class="auth__form-side">
+    <div class="auth__inner">
+      <a href="index.html" class="logo auth__logo"><span class="logo__mark"></span>ByteMart</a>
+
+      <h1>Check your email</h1>
+      <p class="auth__sub">We sent a six-digit code to the address you signed up with. Enter it below.</p>
+
+      <form id="verifyForm" novalidate>
+        <div class="code-row" id="codeRow">
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1" />
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" />
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" />
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" />
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" />
+          <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" />
+        </div>
+        <button class="btn btn--primary btn--block" type="submit">Verify my account</button>
+      </form>
+
+      <p class="auth__alt">Code not arrived? Check the spam folder, or <a href="signup.html">sign up again</a>.</p>
+      <p class="auth__back"><a href="index.html">&larr; Back to the shop</a></p>
+    </div>
+  </div>
+
+  <aside class="auth__aside">
+    <h2>One last step.</h2>
+    <p>Verifying your email keeps order updates and warranty records tied to an address you actually control.</p>
+  </aside>
+</main>
+
+<div class="veil hidden" id="loadingScreen">
+  <div class="veil__box"><div class="veil__bar"></div><p id="veilText">Verifying</p></div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="assets/Font End/js/site.js"></script>
+<script src="assets/Back End/auth-common.js"></script>
+<script src="assets/Back End/verify-account.js"></script>
+</body>
+</html>

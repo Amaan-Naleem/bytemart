@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your account — ByteMart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/Font End/css/core.css" />
+  <link rel="stylesheet" href="assets/Font End/css/my-profile.css" />
+</head>
+<body>
+
+<div id="siteNav"></div>
+
+<div class="wrap">
+  <div class="account-head">
+    <h1 id="accountName">Your account</h1>
+    <p id="accountMeta">Loading your details…</p>
+  </div>
+
+  <div class="account">
+    <nav class="account-nav" id="accountNav">
+      <button class="is-on" data-tab="orders">Orders</button>
+      <button data-tab="wishlist">Wishlist</button>
+      <button data-tab="addresses">Addresses</button>
+      <button data-tab="details">Your details</button>
+      <button data-tab="signout">Sign out</button>
+    </nav>
+
+    <main>
+      <section class="tab is-on" id="tab-orders">
+        <div class="sec-head"><div><h2>Orders</h2><p>Everything you have bought, newest first.</p></div></div>
+        <div id="ordersList"><p class="muted small">Loading…</p></div>
+      </section>
+
+      <section class="tab" id="tab-wishlist">
+        <div class="sec-head"><div><h2>Wishlist</h2><p>Products you saved for later.</p></div></div>
+        <div class="grid-products" id="wishlistGrid"></div>
+        <div id="wishlistEmpty"></div>
+      </section>
+
+      <section class="tab" id="tab-addresses">
+        <div class="sec-head"><div><h2>Addresses</h2><p>Where we deliver your orders.</p></div></div>
+        <div class="addr-cards" id="addrCards"></div>
+        <p class="small muted" style="margin-top:var(--s-4)">Add a new address during checkout.</p>
+      </section>
+
+      <section class="tab" id="tab-details">
+        <div class="sec-head"><div><h2>Your details</h2><p>Update the name shown on your orders.</p></div></div>
+        <form class="detail-form" id="detailsForm">
+          <div>
+            <label class="label" for="dfName">Full name</label>
+            <input class="field" id="dfName" required />
+          </div>
+          <div>
+            <label class="label" for="dfEmail">Email</label>
+            <input class="field" id="dfEmail" disabled />
+            <p class="pw-hint xs muted" style="margin-top:var(--s-2)">Contact support to change the email on your account.</p>
+          </div>
+          <button class="btn btn--primary" type="submit" style="justify-self:start">Save changes</button>
+        </form>
+      </section>
+
+      <section class="tab" id="tab-signout">
+        <div class="sec-head"><div><h2>Sign out</h2></div></div>
+        <p class="small muted" style="margin-bottom:var(--s-5)">You will need to sign in again to see your orders.</p>
+        <a class="btn btn--ghost" href="SignOut">Sign out of ByteMart</a>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div id="siteFoot"></div>
+<div class="toast" id="toast"></div>
+
+<script src="assets/Font End/js/site.js"></script>
+<script src="assets/Font End/js/chrome.js"></script>
+<script src="assets/Font End/js/my-profile.js"></script>
+</body>
+</html>

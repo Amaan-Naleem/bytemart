@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your cart — ByteMart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/Font End/css/core.css" />
+  <link rel="stylesheet" href="assets/Font End/css/cart.css" />
+</head>
+<body>
+
+<div id="siteNav"></div>
+
+<div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="index.html">Home</a><span>/</span><span>Cart</span>
+  </nav>
+
+  <div class="page-head">
+    <h1>Your cart</h1>
+    <p id="cartSub">Checking what you have saved…</p>
+  </div>
+
+  <div class="checkout-layout" id="cartLayout">
+    <main>
+      <div class="lines__head">
+        <h2>Items</h2>
+        <button class="btn btn--quiet xs" id="clearCart">Empty the cart</button>
+      </div>
+      <div id="lines"></div>
+      <a class="btn btn--quiet" href="product.html" style="margin-top:var(--s-5);display:inline-block">Keep shopping</a>
+    </main>
+
+    <aside class="summary">
+      <h2>Order summary</h2>
+      <div class="sum-row"><span>Subtotal</span><span id="sumSubtotal">Rs. 0.00</span></div>
+      <div class="sum-row"><span>Delivery</span><span id="sumShipping">—</span></div>
+      <div class="sum-row sum-row--total"><span>Total</span><span id="sumTotal">Rs. 0.00</span></div>
+
+      <div class="ship-meter" id="shipMeter">
+        <p id="shipMeterText"></p>
+        <div class="ship-meter__track"><div class="ship-meter__fill" id="shipMeterFill"></div></div>
+      </div>
+
+      <a class="btn btn--primary btn--block" id="checkoutBtn" href="checkout.html">Go to checkout</a>
+      <p class="summary__note">Delivery is free on orders over Rs. 50,000. Returns accepted within 14 days.</p>
+    </aside>
+  </div>
+
+  <div id="cartEmpty" hidden>
+    <div class="empty" style="margin-block:var(--s-7)">
+      <h3>Your cart is empty</h3>
+      <p>Once you add something it will show up here, with the running total and delivery cost.</p>
+      <a class="btn btn--primary" href="product.html" style="margin-top:var(--s-5)">Browse the catalogue</a>
+    </div>
+  </div>
+</div>
+
+<div id="siteFoot"></div>
+<div class="toast" id="toast"></div>
+
+<script src="assets/Font End/js/site.js"></script>
+<script src="assets/Font End/js/chrome.js"></script>
+<script src="assets/Font End/js/cart.js"></script>
+</body>
+</html>

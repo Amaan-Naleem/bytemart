@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in — ByteMart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/Font End/css/core.css" />
+  <link rel="stylesheet" href="assets/Font End/css/auth.css" />
+</head>
+<body>
+
+<main class="auth">
+  <div class="auth__form-side">
+    <div class="auth__inner">
+      <a href="index.html" class="logo auth__logo"><span class="logo__mark"></span>ByteMart</a>
+
+      <h1>Sign in</h1>
+      <p class="auth__sub">Your orders, saved addresses and wishlist live here.</p>
+
+      <form id="signInForm" novalidate>
+        <div class="auth__field">
+          <label class="label" for="email">Email</label>
+          <input class="field" type="email" id="email" autocomplete="email" required />
+        </div>
+
+        <div class="auth__field">
+          <label class="label" for="password">Password</label>
+          <div class="pw-wrap">
+            <input class="field" type="password" id="password" autocomplete="current-password" required />
+            <button class="pw-toggle" type="button" data-toggle="password" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+
+        <div class="auth__row">
+          <label class="opt"><input type="checkbox" id="remember" /><span class="opt__box"></span><span>Keep me signed in</span></label>
+        </div>
+
+        <button class="btn btn--primary btn--block" type="submit">Sign in</button>
+      </form>
+
+      <p class="auth__alt">New here? <a href="signup.html">Create an account</a></p>
+      <p class="auth__back"><a href="index.html">&larr; Back to the shop</a></p>
+    </div>
+  </div>
+
+  <aside class="auth__aside">
+    <h2>Specifications you can actually trust.</h2>
+    <p>Every listing carries the full spec sheet, the condition grade and the live stock count, so you know what is in the box before it ships.</p>
+    <dl class="auth__stats">
+      <div><dt>Warranty from</dt><dd>6 months</dd></div>
+      <div><dt>Returns window</dt><dd>14 days</dd></div>
+      <div><dt>Delivery</dt><dd>2–5 days</dd></div>
+      <div><dt>Free over</dt><dd>Rs. 50,000</dd></div>
+    </dl>
+  </aside>
+</main>
+
+<div class="veil hidden" id="loadingScreen">
+  <div class="veil__box"><div class="veil__bar"></div><p id="veilText">Checking your details</p></div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="assets/Font End/js/site.js"></script>
+<script src="assets/Back End/auth-common.js"></script>
+<script src="assets/Back End/signIn.js"></script>
+</body>
+</html>
