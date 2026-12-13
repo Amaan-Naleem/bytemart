@@ -22,7 +22,7 @@ function renderChrome() {
     navHost.outerHTML = `
 <header class="site-nav">
   <div class="site-nav__inner">
-    <a href="index.html" class="logo"><span class="logo__mark"></span>ByteMart</a>
+    <a href="index.html" class="logo"><span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path class="logo__pins" d="M4.5 11.5H11M4.5 20.5H11M21.5 12H27.5M22.5 20H27.5"/><circle cx="4.5" cy="11.5" r="1.7"/><circle cx="4.5" cy="20.5" r="1.7"/><circle cx="27.5" cy="12" r="1.7"/><circle cx="27.5" cy="20" r="1.7"/><path class="logo__b" d="M11 7.5v17M11 7.5h6.3a4.2 4.2 0 0 1 0 8.4H11M11 15.9h7.3a4.3 4.3 0 0 1 0 8.6H11"/></svg></span><span class="logo__word">Byte<span>Mart</span></span></a>
 
     <nav class="nav-links" id="navLinks">
       ${NAV_ITEMS.map(([href, label]) => {
@@ -75,7 +75,7 @@ function renderChrome() {
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a href="index.html" class="logo"><span class="logo__mark"></span>ByteMart</a>
+        <a href="index.html" class="logo"><span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path class="logo__pins" d="M4.5 11.5H11M4.5 20.5H11M21.5 12H27.5M22.5 20H27.5"/><circle cx="4.5" cy="11.5" r="1.7"/><circle cx="4.5" cy="20.5" r="1.7"/><circle cx="27.5" cy="12" r="1.7"/><circle cx="27.5" cy="20" r="1.7"/><path class="logo__b" d="M11 7.5v17M11 7.5h6.3a4.2 4.2 0 0 1 0 8.4H11M11 15.9h7.3a4.3 4.3 0 0 1 0 8.6H11"/></svg></span><span class="logo__word">Byte<span>Mart</span></span></a>
         <p class="small muted" style="margin-top:var(--s-3)">
           Computer hardware, specified honestly. 123 Galle Road, Colombo.
         </p>
