@@ -6,10 +6,16 @@
 const BM_FALLBACK_IMG =
   "data:image/svg+xml;utf8," +
   encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300">' +
-    '<rect width="400" height="300" fill="#e9ebe5"/>' +
-    '<path d="M150 120h100v70H150z" fill="none" stroke="#b9bdb4" stroke-width="2"/>' +
-    '<path d="M170 190v12h60v-12" fill="none" stroke="#b9bdb4" stroke-width="2"/>' +
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">' +
+    '<defs><linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4353ff"/>' +
+    '<stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>' +
+    '<ellipse cx="200" cy="236" rx="120" ry="9" fill="#0d1324" opacity=".08"/>' +
+    '<rect x="112" y="70" width="176" height="114" rx="9" fill="#1a2442"/>' +
+    '<rect x="120" y="78" width="160" height="98" rx="4" fill="url(#s)" opacity=".9"/>' +
+    '<path d="M120 150c34-24 62-4 96-28s46-16 64-24v78H120z" fill="#fff" opacity=".14"/>' +
+    '<path d="M150 104h22l8 8h24M250 96h-18l-6 6h-10" fill="none" stroke="#ffd29c" stroke-width="2" opacity=".8"/>' +
+    '<path d="M86 190h228l-16 24H102z" fill="#26324f"/>' +
+    '<rect x="178" y="196" width="44" height="5" rx="2.5" fill="#3a4870"/>' +
     "</svg>"
   );
 
@@ -116,7 +122,9 @@ function productCardHTML(product) {
     <article class="card">
       <div class="card__media">
         <img ${productImgAttrs(id)} alt="${escapeHTML(product.name)}" loading="lazy" decoding="async" />
+        <img class="card__img-alt" data-alt-pid="${id}" alt="" aria-hidden="true" decoding="async" />
         ${soldOut ? '<span class="card__flag card__flag--sale">Sold out</span>' : ""}
+        <a class="card__quick" href="single-product.html?id=${id}">View details</a>
         <button class="card__fav" data-product-id="${id}" onclick="toggleFav(this, event, ${id})"
                 aria-label="Save ${escapeHTML(product.name)} to wishlist">
           <svg viewBox="0 0 24 24"><path d="${BM_HEART_PATH}"/></svg>
@@ -309,6 +317,29 @@ function toggleNav() {
   const links = document.getElementById("navLinks");
   if (links) links.classList.toggle("open");
 }
+
+/* ── Card hover: load the back view only when someone hovers, and only if
+      the product has a real photo. Missing photos simply keep the front. ── */
+document.addEventListener("pointerover", (e) => {
+  const card = e.target.closest && e.target.closest(".card");
+  if (!card) return;
+  const alt = card.querySelector(".card__img-alt[data-alt-pid]");
+  if (!alt || alt.dataset.tried) return;
+  alt.dataset.tried = "1";
+  const front = card.querySelector(".card__media img:not(.card__img-alt)");
+  if (front && front.classList.contains("is-fallback")) return;
+  const urls = productImageCandidates(alt.dataset.altPid, "back");
+  let i = 0;
+  alt.onload = () => alt.classList.add("is-ready");
+  alt.onerror = () => { if (++i < urls.length) alt.src = urls[i]; else alt.remove(); };
+  alt.src = urls[0];
+});
+
+/* ── Header shadow once the page scrolls (every page) ── */
+window.addEventListener("scroll", () => {
+  const nav = document.querySelector(".site-nav");
+  if (nav) nav.classList.toggle("is-scrolled", window.scrollY > 8);
+}, { passive: true });
 
 /* ── Wiring ── */
 document.addEventListener("click", (e) => {

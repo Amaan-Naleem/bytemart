@@ -3,19 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
   <title>ByteMart — computers, components and peripherals</title>
   <meta name="description" content="Laptops, desktops, monitors, components and peripherals, with full specifications and live stock on every listing." />
+  <meta name="theme-color" content="#0a1020" />
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/Font End/css/core.css" />
   <link rel="stylesheet" href="assets/Font End/css/index.css" />
 </head>
-<body>
+<body class="home">
 
-<header class="site-nav">
+<div class="scroll-meter" id="scrollMeter" aria-hidden="true"></div>
+
+<!-- ───────────────────────── Announcement ───────────────────────── -->
+<div class="topbar">
+  <div class="topbar__track">
+    <span>Free island-wide delivery on orders over Rs. 50,000</span>
+    <span>Warranty from 6 months on every unit</span>
+    <span>14-day returns, no questions on sealed stock</span>
+    <span>Build advice from people who have used the part</span>
+    <span aria-hidden="true">Free island-wide delivery on orders over Rs. 50,000</span>
+    <span aria-hidden="true">Warranty from 6 months on every unit</span>
+    <span aria-hidden="true">14-day returns, no questions on sealed stock</span>
+    <span aria-hidden="true">Build advice from people who have used the part</span>
+  </div>
+</div>
+
+<header class="site-nav" id="siteHeader">
   <div class="site-nav__inner">
-    <a href="index.html" class="logo"><span class="logo__mark"></span>ByteMart</a>
+    <a href="index.html" class="logo" aria-label="ByteMart home"><span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path class="logo__pins" d="M4.5 11.5H11M4.5 20.5H11M21.5 12H27.5M22.5 20H27.5"/><circle cx="4.5" cy="11.5" r="1.7"/><circle cx="4.5" cy="20.5" r="1.7"/><circle cx="27.5" cy="12" r="1.7"/><circle cx="27.5" cy="20" r="1.7"/><path class="logo__b" d="M11 7.5v17M11 7.5h6.3a4.2 4.2 0 0 1 0 8.4H11M11 15.9h7.3a4.3 4.3 0 0 1 0 8.6H11"/></svg></span><span class="logo__word">Byte<span>Mart</span></span></a>
 
     <nav class="nav-links" id="navLinks">
       <a href="product.html">Shop all</a>
@@ -67,8 +86,38 @@
   </div>
 </header>
 
-<!-- ───────────────────────── Hero: product showcase ───────────────────────── -->
+<!-- ───────────────────────── Hero: product on the board ───────────────────────── -->
 <section class="stage" aria-label="Featured products">
+  <!-- Copper traces: the board the featured product sits on -->
+  <svg class="stage__board" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g class="trace-base">
+      <path d="M0 140H420l60 60H760"/>
+      <path d="M0 610H380l70-70H760"/>
+      <path d="M1440 90H1260l-50 50H1110"/>
+      <path d="M1440 690H1230l-60-60H1110"/>
+      <path d="M1440 380H1330"/>
+      <path d="M940 0v70l30 30"/>
+      <path d="M940 760v-70l30-30"/>
+      <path d="M180 760V680l40-40H330"/>
+      <path d="M220 0v50l40 40H360"/>
+    </g>
+    <g class="trace-flow">
+      <path d="M0 140H420l60 60H760"/>
+      <path d="M0 610H380l70-70H760"/>
+      <path d="M1440 90H1260l-50 50H1110"/>
+      <path d="M1440 690H1230l-60-60H1110"/>
+      <path d="M1440 380H1330"/>
+      <path d="M180 760V680l40-40H330"/>
+    </g>
+    <g class="trace-pads">
+      <circle cx="760" cy="200" r="5"/><circle cx="760" cy="540" r="5"/>
+      <circle cx="1110" cy="140" r="5"/><circle cx="1110" cy="630" r="5"/>
+      <circle cx="1330" cy="380" r="5"/><circle cx="970" cy="100" r="4"/>
+      <circle cx="970" cy="660" r="4"/><circle cx="330" cy="640" r="4"/><circle cx="360" cy="90" r="4"/>
+    </g>
+  </svg>
+  <div class="stage__spot" id="stageSpot" aria-hidden="true"></div>
+
   <div class="stage__inner">
     <div class="stage__copy">
       <p class="stage__kicker" id="heroKicker">New in the catalogue</p>
@@ -78,7 +127,10 @@
         the condition grade and the live stock count on every listing.
       </p>
       <div class="stage__cta">
-        <a class="btn btn--primary btn--lg" href="product.html">Browse the catalogue</a>
+        <a class="btn btn--primary btn--lg" href="product.html">
+          Browse the catalogue
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
         <a class="btn btn--glass btn--lg" id="heroProductLink" href="product.html?category=Laptops">Shop laptops</a>
       </div>
       <dl class="stage__facts">
@@ -90,17 +142,36 @@
     </div>
 
     <div class="showcase" id="showcase">
-      <div class="showcase__frame">
-        <div class="showcase__glow" aria-hidden="true"></div>
-        <img class="showcase__img is-shown" id="heroImage" src="assets/images/hero-fallback.svg" alt="" />
-        <img class="showcase__img" id="heroImageNext" src="assets/images/hero-fallback.svg" alt="" aria-hidden="true" />
-        <div class="showcase__tag" id="heroTag" hidden>
-          <span class="showcase__tag-brand" id="heroSpecA"></span>
-          <a class="showcase__tag-name" id="heroName" href="product.html"></a>
-          <span class="showcase__tag-price" id="heroSpecC"></span>
+      <div class="socket" id="socket">
+        <span class="socket__pins socket__pins--l" aria-hidden="true"></span>
+        <span class="socket__pins socket__pins--r" aria-hidden="true"></span>
+        <div class="showcase__frame ticked">
+          <div class="showcase__glow" aria-hidden="true"></div>
+          <img class="showcase__img is-shown" id="heroImage" src="assets/images/hero-fallback.svg" alt="" />
+          <img class="showcase__img" id="heroImageNext" src="assets/images/hero-fallback.svg" alt="" aria-hidden="true" />
+          <div class="showcase__scan" aria-hidden="true"></div>
+          <div class="showcase__tag" id="heroTag" hidden>
+            <span class="showcase__tag-brand" id="heroSpecA"></span>
+            <a class="showcase__tag-name" id="heroName" href="product.html"></a>
+            <span class="showcase__tag-price" id="heroSpecC"></span>
+          </div>
         </div>
+        <div class="chip chip--a" id="heroChipStock" hidden></div>
+        <div class="chip chip--b" id="heroChipCond" hidden></div>
       </div>
       <div class="showcase__rail" id="showcaseRail" role="tablist" aria-label="Featured products"></div>
+    </div>
+  </div>
+
+  <a class="stage__scroll" href="#categories" aria-label="Scroll to categories"><span></span></a>
+</section>
+
+<!-- ───────────────────────── Brands ───────────────────────── -->
+<section class="brands" aria-label="Brands we carry">
+  <div class="wrap brands__inner">
+    <p class="brands__label">Brands we carry</p>
+    <div class="brand-marquee" id="brandMarquee">
+      <div class="brand-rail" id="brandRail"></div>
     </div>
   </div>
 </section>
@@ -108,20 +179,20 @@
 <!-- ───────────────────────── Service strip ───────────────────────── -->
 <section class="services">
   <div class="services__inner">
-    <div class="service">
-      <svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
+    <div class="service" data-reveal>
+      <span class="service__icon"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
       <div><b>Genuine stock only</b><span>Sourced through authorised local distributors.</span></div>
     </div>
-    <div class="service">
-      <svg viewBox="0 0 24 24"><rect x="1" y="6" width="15" height="12" rx="1"/><path d="M16 10h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg>
+    <div class="service" data-reveal>
+      <span class="service__icon"><svg viewBox="0 0 24 24"><rect x="1" y="6" width="15" height="12" rx="1"/><path d="M16 10h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg></span>
       <div><b>Island-wide delivery</b><span>2–5 working days, insured in transit.</span></div>
     </div>
-    <div class="service">
-      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0v5a3 3 0 0 1-3 3h-2"/><rect x="3" y="12" width="4" height="6" rx="1"/><rect x="17" y="12" width="4" height="6" rx="1"/></svg>
+    <div class="service" data-reveal>
+      <span class="service__icon"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0v5a3 3 0 0 1-3 3h-2"/><rect x="3" y="12" width="4" height="6" rx="1"/><rect x="17" y="12" width="4" height="6" rx="1"/></svg></span>
       <div><b>Build advice</b><span>Talk to someone who has used the part.</span></div>
     </div>
-    <div class="service">
-      <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg>
+    <div class="service" data-reveal>
+      <span class="service__icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg></span>
       <div><b>Upgrade-friendly</b><span>Every listing names the socket and interface.</span></div>
     </div>
   </div>
@@ -129,7 +200,7 @@
 
 <!-- ───────────────────────── Category index ───────────────────────── -->
 <section class="band wrap" id="categories">
-  <div class="sec-head">
+  <div class="sec-head" data-reveal>
     <div>
       <h2>Shop by category</h2>
       <p>Nine departments, from a tube of thermal paste to a full workstation.</p>
@@ -137,97 +208,129 @@
     <a class="sec-head__link" href="product.html">See the whole catalogue</a>
   </div>
   <div class="cat-grid" id="catIndex">
-    <a class="cat-tile" href="product.html?category=Laptops">
-      <img src="assets/images/cat-laptops.svg" alt="" loading="lazy" />
-      <span class="cat-tile__name">Laptops</span>
-      <span class="cat-tile__count" data-count="Laptops">—</span>
+    <a class="cat-tile cat-tile--hero" href="product.html?category=Laptops" data-reveal>
+      <svg class="cat-tile__icon" viewBox="0 0 48 48"><rect x="9" y="10" width="30" height="20" rx="2.5"/><path d="M4 36h40l-3 4H7z"/><path d="M20 33h8"/></svg>
+      <div class="cat-tile__text">
+        <span class="cat-tile__name">Laptops</span>
+        <span class="cat-tile__count" data-count="Laptops">—</span>
+      </div>
+      <p class="cat-tile__blurb">Ultrabooks for lectures, workstations for render queues, and gaming machines that travel.</p>
+      <span class="cat-tile__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
-    <a class="cat-tile" href="product.html?category=Desktops">
-      <img src="assets/images/cat-desktops.svg" alt="" loading="lazy" />
-      <span class="cat-tile__name">Desktops</span>
-      <span class="cat-tile__count" data-count="Desktops">—</span>
+    <a class="cat-tile" href="product.html?category=Desktops" data-reveal>
+      <svg class="cat-tile__icon" viewBox="0 0 48 48"><rect x="14" y="5" width="20" height="38" rx="2.5"/><circle cx="24" cy="14" r="3.5"/><path d="M19 24h10M19 29h10M19 34h10"/></svg>
+      <div class="cat-tile__text"><span class="cat-tile__name">Desktops</span><span class="cat-tile__count" data-count="Desktops">—</span></div>
+      <span class="cat-tile__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
-    <a class="cat-tile" href="product.html?category=Monitors">
-      <img src="assets/images/cat-monitors.svg" alt="" loading="lazy" />
-      <span class="cat-tile__name">Monitors</span>
-      <span class="cat-tile__count" data-count="Monitors">—</span>
+    <a class="cat-tile" href="product.html?category=Monitors" data-reveal>
+      <svg class="cat-tile__icon" viewBox="0 0 48 48"><rect x="5" y="7" width="38" height="25" rx="2.5"/><path d="M24 32v7M16 41h16"/></svg>
+      <div class="cat-tile__text"><span class="cat-tile__name">Monitors</span><span class="cat-tile__count" data-count="Monitors">—</span></div>
+      <span class="cat-tile__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
-    <a class="cat-tile" href="product.html?category=Components">
-      <img src="assets/images/cat-components.svg" alt="" loading="lazy" />
-      <span class="cat-tile__name">Components</span>
-      <span class="cat-tile__count" data-count="Components">—</span>
+    <a class="cat-tile" href="product.html?category=Components" data-reveal>
+      <svg class="cat-tile__icon" viewBox="0 0 48 48"><rect x="12" y="12" width="24" height="24" rx="3"/><rect x="18" y="18" width="12" height="12" rx="1.5"/><path d="M18 6v6M24 6v6M30 6v6M18 36v6M24 36v6M30 36v6M6 18h6M6 24h6M6 30h6M36 18h6M36 24h6M36 30h6"/></svg>
+      <div class="cat-tile__text"><span class="cat-tile__name">Components</span><span class="cat-tile__count" data-count="Components">—</span></div>
+      <span class="cat-tile__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
-    <a class="cat-tile" href="product.html?category=Graphics Cards">
-      <img src="assets/images/cat-graphics-cards.svg" alt="" loading="lazy" />
-      <span class="cat-tile__name">Graphics cards</span>
-      <span class="cat-tile__count" data-count="Graphics Cards">—</span>
+    <a class="cat-tile" href="product.html?category=Graphics Cards" data-reveal>
+      <svg class="cat-tile__icon" viewBox="0 0 48 48"><rect x="4" y="12" width="40" height="20" rx="2.5"/><circle cx="16" cy="22" r="6"/><circle cx="32" cy="22" r="6"/><path d="M8 32v5h14v-5"/></svg>
+      <div class="cat-tile__text"><span class="cat-tile__name">Graphics cards</span><span class="cat-tile__count" data-count="Graphics Cards">—</span></div>
+      <span class="cat-tile__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
-    <a class="cat-tile" href="product.html?category=Storage">
-      <img src="assets/images/cat-storage.svg" alt="" loading="lazy" />
-      <span class="cat-tile__name">Storage</span>
-      <span class="cat-tile__count" data-count="Storage">—</span>
+    <a class="cat-tile" href="product.html?category=Storage" data-reveal>
+      <svg class="cat-tile__icon" viewBox="0 0 48 48"><rect x="6" y="16" width="36" height="16" rx="2"/><path d="M12 22h4v4h-4zM20 22h4v4h-4zM28 22h4v4h-4z"/><path d="M42 21v6"/></svg>
+      <div class="cat-tile__text"><span class="cat-tile__name">Storage</span><span class="cat-tile__count" data-count="Storage">—</span></div>
+      <span class="cat-tile__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
-    <a class="cat-tile" href="product.html?category=Peripherals">
-      <img src="assets/images/cat-peripherals.svg" alt="" loading="lazy" />
-      <span class="cat-tile__name">Peripherals</span>
-      <span class="cat-tile__count" data-count="Peripherals">—</span>
+    <a class="cat-tile" href="product.html?category=Peripherals" data-reveal>
+      <svg class="cat-tile__icon" viewBox="0 0 48 48"><rect x="3" y="20" width="28" height="14" rx="2"/><path d="M7 25h2M12 25h2M17 25h2M22 25h2M10 29h14"/><rect x="35" y="16" width="10" height="18" rx="5"/><path d="M40 16v5"/></svg>
+      <div class="cat-tile__text"><span class="cat-tile__name">Peripherals</span><span class="cat-tile__count" data-count="Peripherals">—</span></div>
+      <span class="cat-tile__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
-    <a class="cat-tile" href="product.html?category=Networking">
-      <img src="assets/images/cat-networking.svg" alt="" loading="lazy" />
-      <span class="cat-tile__name">Networking</span>
-      <span class="cat-tile__count" data-count="Networking">—</span>
+    <a class="cat-tile" href="product.html?category=Networking" data-reveal>
+      <svg class="cat-tile__icon" viewBox="0 0 48 48"><rect x="6" y="28" width="36" height="12" rx="2"/><path d="M12 34h2M18 34h2M24 34h2"/><path d="M14 28l-4-14M34 28l4-14"/><path d="M19 15a7 7 0 0 1 10 0M15.5 11a12 12 0 0 1 17 0"/></svg>
+      <div class="cat-tile__text"><span class="cat-tile__name">Networking</span><span class="cat-tile__count" data-count="Networking">—</span></div>
+      <span class="cat-tile__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
-    <a class="cat-tile" href="product.html?category=Accessories">
-      <img src="assets/images/cat-accessories.svg" alt="" loading="lazy" />
-      <span class="cat-tile__name">Accessories</span>
-      <span class="cat-tile__count" data-count="Accessories">—</span>
+    <a class="cat-tile" href="product.html?category=Accessories" data-reveal>
+      <svg class="cat-tile__icon" viewBox="0 0 48 48"><path d="M10 30V18a14 14 0 0 1 28 0v12"/><rect x="6" y="28" width="8" height="12" rx="3"/><rect x="34" y="28" width="8" height="12" rx="3"/></svg>
+      <div class="cat-tile__text"><span class="cat-tile__name">Accessories</span><span class="cat-tile__count" data-count="Accessories">—</span></div>
+      <span class="cat-tile__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
   </div>
 </section>
 
 <!-- ───────────────────────── New arrivals ───────────────────────── -->
-<section class="band wrap" id="shop">
-  <div class="sec-head">
-    <div>
-      <h2>Just arrived</h2>
-      <p>The most recent additions to the catalogue, straight from the stock room.</p>
+<section class="band band--arrivals" id="shop">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <h2>Just arrived</h2>
+        <p>The most recent additions to the catalogue, straight from the stock room.</p>
+      </div>
+      <a class="sec-head__link" href="product.html">All products</a>
     </div>
-    <a class="sec-head__link" href="product.html">All products</a>
+    <div class="tabs" id="arrivalTabs" role="tablist" aria-label="Filter new arrivals by category" hidden></div>
+    <div class="grid-products" id="productsGrid">
+      <div class="skeleton-card"></div><div class="skeleton-card"></div>
+      <div class="skeleton-card"></div><div class="skeleton-card"></div>
+    </div>
   </div>
-  <div class="grid-products" id="productsGrid">
-    <div class="skeleton-card"></div><div class="skeleton-card"></div>
-    <div class="skeleton-card"></div><div class="skeleton-card"></div>
+</section>
+
+<!-- ───────────────────────── Deal ───────────────────────── -->
+<section class="band wrap">
+  <div class="deal" id="dealBlock" data-reveal>
+    <div class="deal__media">
+      <span class="deal__ring" aria-hidden="true"></span>
+      <img id="dealImage" src="assets/images/hero-fallback.svg" alt="" />
+    </div>
+    <div class="deal__body">
+      <p class="deal__tag"><span class="deal__pulse" aria-hidden="true"></span>Pick of the week</p>
+      <h3 id="dealName">Pick of the week</h3>
+      <p class="deal__desc" id="dealDesc">Loading this week's featured product…</p>
+      <div class="spec-strip" id="dealSpecs"></div>
+      <div class="deal__price"><span class="price" id="dealPrice"></span></div>
+      <div class="deal__timer" id="dealTimer" aria-label="Time left on this pick">
+        <div><b data-unit="d">00</b><span>days</span></div>
+        <div><b data-unit="h">00</b><span>hrs</span></div>
+        <div><b data-unit="m">00</b><span>min</span></div>
+        <div><b data-unit="s">00</b><span>sec</span></div>
+      </div>
+      <div class="deal__week" aria-hidden="true"><span id="dealWeekBar"></span></div>
+      <a class="btn btn--primary btn--lg" id="dealLink" href="product.html" style="align-self:flex-start">View product</a>
+    </div>
   </div>
 </section>
 
 <!-- ───────────────────────── Setups ───────────────────────── -->
 <section class="setups">
   <div class="wrap">
-    <div class="sec-head sec-head--dark">
+    <div class="sec-head sec-head--dark" data-reveal>
       <div>
         <h2>Start from what you do</h2>
         <p>Pick the kind of machine you need. We take you straight to the parts that matter most for it.</p>
       </div>
     </div>
     <div class="setup-grid">
-      <a class="setup setup--gaming" href="product.html?category=Graphics Cards">
-        <img src="assets/images/setup-gaming.svg" alt="Illustration of a gaming desk with a monitor, tower and keyboard" loading="lazy" />
+      <a class="setup setup--gaming" href="product.html?category=Graphics Cards" data-reveal>
+        <div class="setup__art"><img src="assets/images/setup-gaming.svg" alt="Illustration of a gaming desk with a monitor, tower and keyboard" loading="lazy" /></div>
         <div class="setup__body">
           <h3>Gaming</h3>
           <p>High-refresh monitors, a GPU that can feed them, and a case with room to breathe.</p>
           <span class="setup__link">Shop graphics cards</span>
         </div>
       </a>
-      <a class="setup setup--creator" href="product.html?category=Monitors">
-        <img src="assets/images/setup-creator.svg" alt="Illustration of a creator desk with a colour-accurate display and tablet" loading="lazy" />
+      <a class="setup setup--creator" href="product.html?category=Monitors" data-reveal>
+        <div class="setup__art"><img src="assets/images/setup-creator.svg" alt="Illustration of a creator desk with a colour-accurate display and tablet" loading="lazy" /></div>
         <div class="setup__body">
           <h3>Creative work</h3>
           <p>Colour-accurate panels, fast scratch storage and enough memory for long timelines.</p>
           <span class="setup__link">Shop monitors</span>
         </div>
       </a>
-      <a class="setup setup--study" href="product.html?category=Laptops">
-        <img src="assets/images/setup-study.svg" alt="Illustration of a study desk with a laptop and lamp" loading="lazy" />
+      <a class="setup setup--study" href="product.html?category=Laptops" data-reveal>
+        <div class="setup__art"><img src="assets/images/setup-study.svg" alt="Illustration of a study desk with a laptop and lamp" loading="lazy" /></div>
         <div class="setup__body">
           <h3>Study and office</h3>
           <p>Light laptops with all-day batteries, and the docks and keyboards that go with them.</p>
@@ -238,83 +341,66 @@
   </div>
 </section>
 
-<!-- ───────────────────────── Deal ───────────────────────── -->
+<!-- ───────────────────────── Process (a real sequence) ───────────────────────── -->
 <section class="band wrap">
-  <div class="deal" id="dealBlock">
-    <div class="deal__media">
-      <img id="dealImage" src="assets/images/hero-fallback.svg" alt="" />
-    </div>
-    <div class="deal__body">
-      <p class="deal__tag">This week only</p>
-      <h3 id="dealName">Pick of the week</h3>
-      <p class="muted small" id="dealDesc">Loading this week's featured product…</p>
-      <div class="spec-strip" id="dealSpecs"></div>
-      <div class="deal__price"><span class="price" id="dealPrice"></span></div>
-      <div class="deal__timer" id="dealTimer" aria-label="Time left on this offer">
-        <div><b data-unit="d">00</b><span>days</span></div>
-        <div><b data-unit="h">00</b><span>hrs</span></div>
-        <div><b data-unit="m">00</b><span>min</span></div>
-        <div><b data-unit="s">00</b><span>sec</span></div>
-      </div>
-      <a class="btn btn--primary" id="dealLink" href="product.html" style="align-self:flex-start">View product</a>
-    </div>
-  </div>
-</section>
-
-<!-- ───────────────────────── How we check stock (a real sequence) ───────────────────────── -->
-<section class="band wrap">
-  <div class="sec-head">
+  <div class="sec-head" data-reveal>
     <div>
       <h2>What happens before it ships</h2>
       <p>Every unit goes through the same four steps, whether it is new, open-box or refurbished.</p>
     </div>
   </div>
-  <ol class="process">
-    <li><h3>Received</h3><p>Serial numbers are logged against the distributor invoice, so warranty claims are never in doubt.</p></li>
-    <li><h3>Tested</h3><p>Machines are powered on and stress-tested. Components are checked on a bench system.</p></li>
-    <li><h3>Graded</h3><p>Open-box stock is graded A, B or C for cosmetic wear, and the grade is shown on the listing.</p></li>
-    <li><h3>Packed</h3><p>Double-boxed with the original accessories and insured until it reaches your door.</p></li>
+  <ol class="process" id="process">
+    <li data-reveal>
+      <span class="process__node"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span>
+      <h3>Received</h3><p>Serial numbers are logged against the distributor invoice, so warranty claims are never in doubt.</p>
+    </li>
+    <li data-reveal>
+      <span class="process__node"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+      <h3>Tested</h3><p>Machines are powered on and stress-tested. Components are checked on a bench system.</p>
+    </li>
+    <li data-reveal>
+      <span class="process__node"><svg viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>
+      <h3>Graded</h3><p>Open-box stock is graded A, B or C for cosmetic wear, and the grade is shown on the listing.</p>
+    </li>
+    <li data-reveal>
+      <span class="process__node"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M3 11h18M9 7V3h6v4"/></svg></span>
+      <h3>Packed</h3><p>Double-boxed with the original accessories and insured until it reaches your door.</p>
+    </li>
   </ol>
 </section>
 
-<!-- ───────────────────────── Brands ───────────────────────── -->
-<section class="band band--tight wrap">
-  <div class="sec-head"><div><h2>Brands we carry</h2></div></div>
-  <div class="brand-marquee" id="brandMarquee">
-    <div class="brand-rail" id="brandRail"></div>
-  </div>
-</section>
-
 <!-- ───────────────────────── Buying advice ───────────────────────── -->
-<section class="band wrap">
-  <div class="sec-head">
-    <div>
-      <h2>Buying a machine this month?</h2>
-      <p>Three things worth settling before you spend, whatever your budget is.</p>
+<section class="band band--soft">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <h2>Buying a machine this month?</h2>
+        <p>Three things worth settling before you spend, whatever your budget is.</p>
+      </div>
     </div>
-  </div>
-  <div class="advice">
-    <article>
-      <span class="advice__rule"></span>
-      <h3>Decide the storage first</h3>
-      <p>An NVMe SSD changes how a machine feels far more than a faster processor does. Put the money there before anywhere else, and check the listing for a free M.2 slot if you plan to add a second drive later.</p>
-    </article>
-    <article>
-      <span class="advice__rule"></span>
-      <h3>Match the GPU to the panel</h3>
-      <p>A card that pushes frames your monitor cannot display is money parked in the wrong place. Our monitor listings carry the refresh rate and resolution so you can pair the two sensibly.</p>
-    </article>
-    <article>
-      <span class="advice__rule"></span>
-      <h3>Read the condition grade</h3>
-      <p>Open-box and refurbished units are graded A, B or C for cosmetic wear only — all three are tested and carry the same warranty. Grade B usually buys you a tier more performance for the same money.</p>
-    </article>
+    <div class="advice">
+      <article data-reveal>
+        <svg class="advice__icon" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 11h2v2H7zM11 11h2v2h-2z"/></svg>
+        <h3>Decide the storage first</h3>
+        <p>An NVMe SSD changes how a machine feels far more than a faster processor does. Put the money there before anywhere else, and check the listing for a free M.2 slot if you plan to add a second drive later.</p>
+      </article>
+      <article data-reveal>
+        <svg class="advice__icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="1.5"/><path d="M12 17v4M8 21h8"/></svg>
+        <h3>Match the GPU to the panel</h3>
+        <p>A card that pushes frames your monitor cannot display is money parked in the wrong place. Our monitor listings carry the refresh rate and resolution so you can pair the two sensibly.</p>
+      </article>
+      <article data-reveal>
+        <svg class="advice__icon" viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6z"/><path d="M9 11h6M9 14h4"/></svg>
+        <h3>Read the condition grade</h3>
+        <p>Open-box and refurbished units are graded A, B or C for cosmetic wear only — all three are tested and carry the same warranty. Grade B usually buys you a tier more performance for the same money.</p>
+      </article>
+    </div>
   </div>
 </section>
 
 <!-- ───────────────────────── Reviews ───────────────────────── -->
 <section class="band wrap">
-  <div class="sec-head"><div><h2>What buyers say</h2></div></div>
+  <div class="sec-head" data-reveal><div><h2>What buyers say</h2><p>Recent reviews left on ByteMart listings by people who bought the product.</p></div></div>
   <div class="reviews-grid" id="homeReviews">
     <p class="muted small">Loading recent reviews…</p>
   </div>
@@ -322,8 +408,11 @@
 
 <!-- ───────────────────────── Newsletter ───────────────────────── -->
 <section class="band band--tight wrap">
-  <div class="signup-band">
-    <div>
+  <div class="signup-band" data-reveal>
+    <svg class="signup-band__traces" viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 60h160l40 40h120M600 40H460l-30 30H360M0 200h220l30-30h80M600 190H480l-40-40h-60"/>
+    </svg>
+    <div class="signup-band__copy">
       <h2>Stock alerts, not spam</h2>
       <p>One email when a sold-out part comes back in, and a short note when prices drop. Nothing else.</p>
     </div>
@@ -338,11 +427,15 @@
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-grid">
-      <div>
-        <a href="index.html" class="logo"><span class="logo__mark"></span>ByteMart</a>
-        <p class="small muted" style="margin-top:var(--s-3)">
-          Computer hardware, specified honestly. 123 Galle Road, Colombo.
-        </p>
+      <div class="foot-brand">
+        <a href="index.html" class="logo"><span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path class="logo__pins" d="M4.5 11.5H11M4.5 20.5H11M21.5 12H27.5M22.5 20H27.5"/><circle cx="4.5" cy="11.5" r="1.7"/><circle cx="4.5" cy="20.5" r="1.7"/><circle cx="27.5" cy="12" r="1.7"/><circle cx="27.5" cy="20" r="1.7"/><path class="logo__b" d="M11 7.5v17M11 7.5h6.3a4.2 4.2 0 0 1 0 8.4H11M11 15.9h7.3a4.3 4.3 0 0 1 0 8.6H11"/></svg></span><span class="logo__word">Byte<span>Mart</span></span></a>
+        <p class="small muted">Computer hardware, specified honestly. 123 Galle Road, Colombo.</p>
+        <div class="foot-social">
+          <a href="#" aria-label="ByteMart on Facebook"><svg viewBox="0 0 24 24"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5.5v3.5H8V21h3.5v-7.5H14l.5-3.5h-3V7.5c0-.6.4-1 1-1H15z"/></svg></a>
+          <a href="#" aria-label="ByteMart on Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg></a>
+          <a href="#" aria-label="ByteMart on YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></a>
+          <a href="contact.html" aria-label="Email ByteMart"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+        </div>
       </div>
       <div>
         <h4>Shop</h4>
@@ -374,10 +467,15 @@
     </div>
     <div class="foot-note">
       <span>© 2026 ByteMart</span>
+      <span class="foot-pay"><span>Visa</span><span>Mastercard</span><span>Cash on delivery</span></span>
       <span>Prices include VAT</span>
     </div>
   </div>
 </footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
 
 <div class="toast" id="toast"></div>
 
