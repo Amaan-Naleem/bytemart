@@ -1,0 +1,8 @@
+.git
+build
+dist
+nbproject
+docs
+test
+**/local.properties
+*.sql

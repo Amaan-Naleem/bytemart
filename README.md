@@ -219,28 +219,22 @@ cd bytemart
 
 ### 2. Create the database
 
-```sql
-CREATE DATABASE bytemart;
-```
-
-Run the app once so Hibernate can create the base tables, or import your own schema. Create a customer account through the sign-up page, then seed the catalogue:
+Creates the `bytemart` database, every table and 38 products:
 
 ```bash
-# Change the "USE outfique;" line at the top of the script to "USE bytemart;" first
-mysql -u root -p bytemart < bytemart_catalogue.sql
+mysql -u root -p < deploy/bytemart_hosted.sql
 ```
 
 ### 3. Configure
 
-**`src/java/hibernate.cfg.xml`**: set your database details:
+Copy `src/java/local.properties.example` to `src/java/local.properties` and fill in your MySQL and Gmail details. The file is git-ignored. On a server, set the same names as environment variables instead.
 
-```xml
-<property name="hibernate.connection.url">jdbc:mysql://localhost:3306/bytemart</property>
-<property name="hibernate.connection.username">YOUR_USER</property>
-<property name="hibernate.connection.password">YOUR_PASSWORD</property>
-```
-
-**`src/java/model/Mail.java`**: set a Gmail address and an [app password](https://support.google.com/accounts/answer/185833), which are used to send verification codes.
+| Setting | Purpose |
+|---|---|
+| `BYTEMART_DB_URL`, `BYTEMART_DB_USER`, `BYTEMART_DB_PASSWORD` | Database connection |
+| `MAIL_EMAIL`, `MAIL_PASSWORD` | Gmail address and [app password](https://support.google.com/accounts/answer/185833) for verification codes |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Creates the staff account when the app starts (stored hashed) |
+| `DEMO_MODE` | `true` adds shared demo accounts with a read-only staff panel |
 
 ### 4. Run
 
@@ -248,7 +242,14 @@ Open the project in NetBeans, then **Clean and Build** and **Run** it on GlassFi
 
 ### 5. Product images
 
-Add images to `web/product-images/<productId>/` as `Front View.png`, `Back View.png` and `Side View.png`, or upload them from the staff panel. Products without images show a neutral placeholder.
+Add images to `web/product-images/<productId>/` as `Front View.png`, `Back View.png` and `Side View.png`, or upload them from the staff panel. Products without photos use illustrations.
+
+### 6. Docker
+
+```bash
+docker build -t bytemart .
+docker run -p 8080:8080 --env-file .env bytemart
+```
 
 See [`SETUP.md`](SETUP.md) for the full migration notes.
 

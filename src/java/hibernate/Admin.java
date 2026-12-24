@@ -30,7 +30,7 @@ public class Admin implements Serializable {
     private String last_name;
     @Column(name = "email", length = 45, nullable = false)
     private String email;
-    @Column(name = "password", length = 45, nullable = false)
+    @Column(name = "password", length = 255, nullable = false)
     private String password;
     @Column(name = "verification_code", length = 45, nullable = false)
     private String verification_code;

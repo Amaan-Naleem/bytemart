@@ -1,4 +1,4 @@
-/* Sign in — posts to the SignIn servlet. */
+
 
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("signInForm");

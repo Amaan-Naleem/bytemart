@@ -1,5 +1,6 @@
 package hibernate;
 
+import model.AppConfig;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 
@@ -13,7 +14,6 @@ public class HibernateUtil {
             override(configuration, "hibernate.connection.url", "BYTEMART_DB_URL");
             override(configuration, "hibernate.connection.username", "BYTEMART_DB_USER");
             override(configuration, "hibernate.connection.password", "BYTEMART_DB_PASSWORD");
-            System.out.println("[Hibernate] DB URL = " + configuration.getProperty("hibernate.connection.url"));
             sessionFactory = configuration.buildSessionFactory();
         } catch (Throwable ex) {
             System.err.println("Initial SessionFactory creation failed. " + ex);
@@ -30,7 +30,7 @@ public class HibernateUtil {
     }
 
     private static void override(Configuration cfg, String property, String envName) {
-        String value = System.getenv(envName);
+        String value = AppConfig.get(envName);
         if (value != null && !value.isEmpty()) {
             cfg.setProperty(property, value);
         }

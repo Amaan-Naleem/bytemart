@@ -54,7 +54,7 @@ async function signUp(e) {
         veil(false);
         showToast(json.message || "");
         if (json.status) {
-            setTimeout(() => { location.href = "verify-account.html"; }, 900);
+            setTimeout(() => { location.href = json.verified ? "signIn.html" : "verify-account.html"; }, 900);
         }
     } catch (err) {
         veil(false);

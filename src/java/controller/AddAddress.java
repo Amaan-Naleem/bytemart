@@ -12,6 +12,7 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import model.DemoMode;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
@@ -39,6 +40,8 @@ public class AddAddress extends HttpServlet {
 
         if (user == null) {
             out.addProperty("message", "Sign in to save an address.");
+        } else if (DemoMode.isDemoCustomer(user)) {
+            out.addProperty("message", "The demo account uses a sample address. Create your own account to add one.");
         } else if (fullName.isEmpty() || phone.isEmpty() || line1.isEmpty()
                 || city.isEmpty() || postalCode.isEmpty()) {
             out.addProperty("message", "Fill in the name, phone, address, city and postcode.");

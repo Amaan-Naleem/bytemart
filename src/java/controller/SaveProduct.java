@@ -6,6 +6,7 @@ package controller;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import hibernate.Admin;
 import hibernate.Brand;
 import hibernate.Category;
 import hibernate.Color;
@@ -34,6 +35,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.Part;
+import model.DemoMode;
 import model.ProductImages;
 import model.Util;
 import org.hibernate.Criteria;
@@ -78,8 +80,11 @@ public class SaveProduct extends HttpServlet {
 
         Session s = HibernateUtil.getSessionFactory().openSession();
         try {
-            if (request.getSession().getAttribute("user") == null) {
-                responseObject.addProperty("message", "please sign in !");
+            Admin admin = (Admin) request.getSession().getAttribute("admin");
+            if (admin == null) {
+                responseObject.addProperty("message", "Sign in as staff to add products.");
+            } else if (DemoMode.isDemoStaff(admin)) {
+                responseObject.addProperty("message", "The demo staff account is read-only.");
             } else if (title == null || title.trim().isEmpty()) {
                 responseObject.addProperty("message", "Please enter a product name !");
             } else if (title.length() > 45) {
@@ -164,10 +169,10 @@ public class SaveProduct extends HttpServlet {
                                                 p.setCondition(condition);
                                                 p.setBrand(brand);
 
-                                                User user = (User) request.getSession().getAttribute("user");
-                                                Criteria c1 = s.createCriteria(User.class);
-                                                c1.add(Restrictions.eq("email", user.getEmail()));
-                                                User u1 = (User) c1.uniqueResult();
+                                                // product.user_id is required: catalogue items belong to the first account
+                                                User user = (User) s.createCriteria(User.class)
+                                                        .addOrder(org.hibernate.criterion.Order.asc("id"))
+                                                        .setMaxResults(1).uniqueResult();
                                                 p.setUser(user);
                                                 p.setCreated_at(new Date());
                                                 p.setSize(size);
@@ -230,7 +235,7 @@ public class SaveProduct extends HttpServlet {
         } catch (Exception e) {
             e.printStackTrace();
             responseObject.addProperty("status", false);
-            responseObject.addProperty("message", "Server error: " + e.getMessage());
+            responseObject.addProperty("message", "Could not save that product.");
         } finally {
             if (s != null) {
                 s.close();

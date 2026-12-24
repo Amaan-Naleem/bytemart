@@ -41,54 +41,57 @@ public class loadProductData extends HttpServlet {
         
         SessionFactory sf = HibernateUtil.getSessionFactory();
         Session s = sf.openSession();
+        try {
+            //get brandss
+            Criteria c1 = s.createCriteria(Brand.class);
+            List<Brand> brandList = c1.list();
+            //get brands
 
-        //get brandss
-        Criteria c1 = s.createCriteria(Brand.class);
-        List<Brand> brandList = c1.list();
-        //get brands
+            //get models
+            Criteria c2 = s.createCriteria(Model.class);
+            List<Model> modelList = c2.list();
+            //get models
 
-        //get models
-        Criteria c2 = s.createCriteria(Model.class);
-        List<Model> modelList = c2.list();
-        //get models
+            // get colors
+            Criteria c3 = s.createCriteria(Color.class);
+            List<Color> colorList = c3.list();
+            //   get colors
 
-        // get colors
-        Criteria c3 = s.createCriteria(Color.class);
-        List<Color> colorList = c3.list();
-        //   get colors
+            // get Condition
+            Criteria c4 = s.createCriteria(Condition.class);
+            List<Condition> conditionList = c4.list();
+            //get condition
 
-        // get Condition
-        Criteria c4 = s.createCriteria(Condition.class);
-        List<Condition> conditionList = c4.list();
-        //get condition
+            //get category
+            Criteria c5 = s.createCriteria(Category.class);
+            List<Category> categoryList = c5.list();
+            //get category
 
-        //get category
-        Criteria c5 = s.createCriteria(Category.class);
-        List<Category> categoryList = c5.list();
-        //get category
-
-        //get size
-        Criteria c6 = s.createCriteria(Size.class);
-        List<Size> sizeList = c6.list();
-        //get size
+            //get size
+            Criteria c6 = s.createCriteria(Size.class);
+            List<Size> sizeList = c6.list();
+            //get size
         
-         //get status
-        Criteria c7 = s.createCriteria(Status.class);
-        List<Status> statusList = c7.list();
-        //get Status
-        Gson gson = new Gson();
+             //get status
+            Criteria c7 = s.createCriteria(Status.class);
+            List<Status> statusList = c7.list();
+            //get Status
+            Gson gson = new Gson();
         
-        responseObject.addProperty("status", true);
+            responseObject.addProperty("status", true);
         
-        responseObject.add("brandList", gson.toJsonTree(brandList));
-        responseObject.add("categoryList", gson.toJsonTree(categoryList));
-        responseObject.add("modelList", gson.toJsonTree(modelList));
-        responseObject.add("colorList", gson.toJsonTree(colorList));
-        responseObject.add("conditionList", gson.toJsonTree(conditionList));
-        responseObject.add("sizeList", gson.toJsonTree(sizeList));
-        responseObject.add("statusList", gson.toJsonTree(statusList));
-        response.setContentType("application/json");
-        response.getWriter().write(gson.toJson(responseObject));
+            responseObject.add("brandList", gson.toJsonTree(brandList));
+            responseObject.add("categoryList", gson.toJsonTree(categoryList));
+            responseObject.add("modelList", gson.toJsonTree(modelList));
+            responseObject.add("colorList", gson.toJsonTree(colorList));
+            responseObject.add("conditionList", gson.toJsonTree(conditionList));
+            responseObject.add("sizeList", gson.toJsonTree(sizeList));
+            responseObject.add("statusList", gson.toJsonTree(statusList));
+            response.setContentType("application/json");
+            response.getWriter().write(gson.toJson(responseObject));
+        } finally {
+            s.close();
+        }
     }
     
 }

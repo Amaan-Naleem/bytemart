@@ -1,0 +1,16 @@
+# build output
+build/
+dist/
+*.class
+*.war
+
+# your passwords and machine settings
+src/java/local.properties
+nbproject/private/
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

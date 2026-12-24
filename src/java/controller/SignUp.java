@@ -11,6 +11,7 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import model.DemoMode;
 import model.PasswordUtil;
 import model.Util;
 import model.VerificationMail;
@@ -47,12 +48,8 @@ public class SignUp extends HttpServlet {
                 register(request, fullName, email, password, responseObject);
             } catch (RuntimeException e) {
                 e.printStackTrace();
-                Throwable root = e;
-                while (root.getCause() != null) {
-                    root = root.getCause();
-                }
                 responseObject.addProperty("status", false);
-                responseObject.addProperty("message", "Server error: " + root.getMessage());
+                responseObject.addProperty("message", "Could not create your account. Try again shortly.");
             }
         }
 
@@ -68,8 +65,6 @@ public class SignUp extends HttpServlet {
                     .setParameter("e", email)
                     .uniqueResult();
 
-            System.out.println("[SignUp] email=" + email + " existing=" + count);
-
             if (count != null && count > 0) {
                 out.addProperty("message", "User with this Email  already registered!");
                 return;
@@ -82,8 +77,9 @@ public class SignUp extends HttpServlet {
             u.setEmail(email);
             u.setPassword(PasswordUtil.hash(password));
             u.setDate(new Date());
-            u.setVerification(code);
-            u.setVerificationExpires(Util.newCodeExpiry());
+            boolean demo = DemoMode.isOn();      // the free host cannot send email
+            u.setVerification(demo ? "verified" : code);
+            u.setVerificationExpires(demo ? null : Util.newCodeExpiry());
 
             Transaction tr = s.beginTransaction();
             try {
@@ -92,6 +88,13 @@ public class SignUp extends HttpServlet {
             } catch (RuntimeException e) {
                 tr.rollback();
                 throw e;
+            }
+
+            if (demo) {
+                out.addProperty("status", true);
+                out.addProperty("verified", true);
+                out.addProperty("message", "Account created. You can sign in now.");
+                return;
             }
 
             VerificationMail.sendAsync(email, code);

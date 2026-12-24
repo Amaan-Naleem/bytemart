@@ -5,7 +5,6 @@
 package model;
 
 import java.io.IOException;
-import javax.annotation.processing.Filer;
 import javax.servlet.Filter;
 import javax.servlet.FilterChain;
 import javax.servlet.FilterConfig;
@@ -17,13 +16,12 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
-import org.jboss.weld.context.http.Http;
 
 /**
  *
  * @author Amaan
  */
-@WebFilter(urlPatterns = {"/my-profile.html", "/admin.html","/admin-signin.html"})
+@WebFilter(urlPatterns = {"/my-profile.html", "/admin.html"})
 public class SignInFilter  implements Filter{
 
     @Override
@@ -39,10 +37,11 @@ public class SignInFilter  implements Filter{
         
         HttpSession ses = request.getSession(false);
         
-        if (ses != null && ses.getAttribute("user") != null) {
+        boolean staffPage = request.getServletPath().endsWith("/admin.html");
+        if (ses != null && ses.getAttribute(staffPage ? "admin" : "user") != null) {
             chain.doFilter(req, res);
         } else {
-            response.sendRedirect("signIn.html");
+            response.sendRedirect(staffPage ? "admin-signin.html" : "signIn.html");
         }
     }
 

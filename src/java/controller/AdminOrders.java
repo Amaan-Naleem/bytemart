@@ -17,6 +17,7 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import model.DemoMode;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
@@ -44,7 +45,9 @@ public class AdminOrders extends HttpServlet {
         JsonObject out = new JsonObject();
         out.addProperty("status", false);
 
-        if (request.getSession().getAttribute("admin") == null) {
+        Admin staff = (Admin) request.getSession().getAttribute("admin");
+        boolean mask = DemoMode.isDemoStaff(staff);   // demo visitors must not see real people's details
+        if (staff == null) {
             out.addProperty("auth", false);
             out.addProperty("message", "Sign in as staff to view this.");
         } else {
@@ -67,8 +70,9 @@ public class AdminOrders extends HttpServlet {
                         }
                         JsonObject row = new JsonObject();
                         row.addProperty("id", u.getId());
-                        row.addProperty("fullName", u.getFullName());
-                        row.addProperty("email", u.getEmail());
+                        boolean hide = mask && !DemoMode.isDemoCustomer(u);
+                        row.addProperty("fullName", hide ? DemoMode.maskName(u.getFullName()) : u.getFullName());
+                        row.addProperty("email", hide ? "hidden in demo" : u.getEmail());
                         row.addProperty("orderCount", theirs.size());
                         row.addProperty("spend", spend);
                         arr.add(row);
@@ -134,9 +138,11 @@ public class AdminOrders extends HttpServlet {
 
                         JsonObject row = new JsonObject();
                         row.addProperty("id", o.getId());
-                        row.addProperty("customer", o.getUser() == null ? "—" : o.getUser().getFullName());
-                        row.addProperty("email", o.getUser() == null ? "" : o.getUser().getEmail());
-                        row.addProperty("city", o.getAddress() == null ? "" : o.getAddress().getCity());
+                        boolean hide = mask && !DemoMode.isDemoCustomer(o.getUser());
+                        row.addProperty("customer", o.getUser() == null ? "—"
+                                : hide ? DemoMode.maskName(o.getUser().getFullName()) : o.getUser().getFullName());
+                        row.addProperty("email", o.getUser() == null ? "" : hide ? "hidden in demo" : o.getUser().getEmail());
+                        row.addProperty("city", o.getAddress() == null || hide ? "" : o.getAddress().getCity());
                         row.addProperty("itemCount", items.size());
                         row.addProperty("total", o.getTotal());
                         row.addProperty("orderStatus", o.getOrderStatus());
@@ -151,11 +157,7 @@ public class AdminOrders extends HttpServlet {
                 out.addProperty("status", true);
             } catch (RuntimeException e) {
                 e.printStackTrace();
-                Throwable root = e;
-                while (root.getCause() != null) {
-                    root = root.getCause();
-                }
-                out.addProperty("message", "Database error: " + root.getMessage());
+                out.addProperty("message", "Could not load the staff data.");
             } finally {
                 s.close();
             }
@@ -179,6 +181,8 @@ public class AdminOrders extends HttpServlet {
 
         if (admin == null) {
             out.addProperty("message", "Sign in as staff to change orders.");
+        } else if (DemoMode.isDemoStaff(admin)) {
+            out.addProperty("message", "The demo staff account is read-only.");
         } else if (orderId == null || !orderId.matches("\\d+")) {
             out.addProperty("message", "That order could not be identified.");
         } else if (status == null || !STATUSES.contains(status)) {

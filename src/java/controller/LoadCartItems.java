@@ -40,19 +40,23 @@ public class LoadCartItems extends HttpServlet {
         if (user != null) {
             SessionFactory sf = HibernateUtil.getSessionFactory();
             Session s = sf.openSession();
-            Criteria c1 = s.createCriteria(Cart.class);
-            c1.add(Restrictions.eq("user", user));
-            List<Cart> cartList = c1.list();
-            if (cartList.isEmpty()) {
-                responseObjet.addProperty("message", "Your cart Is Empty !");
-            } else {
-                for (Cart cart : cartList) {
-                    cart.getProduct().setUser(null);
-                    cart.setUser(null);
+            try {
+                Criteria c1 = s.createCriteria(Cart.class);
+                c1.add(Restrictions.eq("user", user));
+                List<Cart> cartList = c1.list();
+                if (cartList.isEmpty()) {
+                    responseObjet.addProperty("message", "Your cart Is Empty !");
+                } else {
+                    for (Cart cart : cartList) {
+                        cart.getProduct().setUser(null);
+                        cart.setUser(null);
+                    }
+                    responseObjet.addProperty("status", true);
+                    responseObjet.addProperty("message", "Cart Item Successfully Loaded !");
+                    responseObjet.add("cartItem", gson.toJsonTree(cartList));
                 }
-                responseObjet.addProperty("status", true);
-                responseObjet.addProperty("message", "Cart Item Successfully Loaded !");
-                responseObjet.add("cartItem", gson.toJsonTree(cartList));
+            } finally {
+                s.close();
             }
         } else {
             ArrayList<Cart> sessionCarts = (ArrayList<Cart>) request.getSession().getAttribute("sessionCart");

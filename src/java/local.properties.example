@@ -1,0 +1,9 @@
+# Copy this file to local.properties (same folder) and fill it in.
+# local.properties is git-ignored, so your passwords stay on your computer.
+BYTEMART_DB_URL=jdbc:mysql://localhost:3306/bytemart?useSSL=false&allowPublicKeyRetrieval=true
+BYTEMART_DB_USER=root
+BYTEMART_DB_PASSWORD=
+
+# Gmail address and app password that send the verification codes
+MAIL_EMAIL=
+MAIL_PASSWORD=

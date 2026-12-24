@@ -16,7 +16,6 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -38,27 +37,32 @@ public class CheckSessionCart extends HttpServlet {
                 SessionFactory sf = HibernateUtil.getSessionFactory();
                 Session s = sf.openSession();
                 Transaction tr = s.beginTransaction();
-                Criteria c1 = s.createCriteria(Cart.class);
-                c1.add(Restrictions.eq("user", user));
-                for (Cart sessionCart : sessionCarts) {
-                    Product product = (Product) s.get(Product.class, sessionCart.getProduct().getId());
-                    c1.add(Restrictions.eq("product", product));
-                    if (c1.list().isEmpty()) {
-                        sessionCart.setUser(user);
-                        s.save(sessionCart);
-                        tr.commit();
-                    } else {
-                        Cart dbCart = (Cart) c1.uniqueResult();
-                        int newQy = Integer.parseInt(sessionCart.getQty()) + Integer.parseInt(dbCart.getQty());
-                        if (newQy <= Integer.parseInt(product.getQty())) {
-                            dbCart.setQty(String.valueOf(newQy));
-                            dbCart.setUser(user);
-                            s.update(dbCart);
-                            tr.commit();
+                try {
+                    for (Cart sessionCart : sessionCarts) {
+                        Product product = (Product) s.get(Product.class, sessionCart.getProduct().getId());
+                        if (product == null) {
+                            continue;
                         }
-//                        responseObject.addProperty("message", "Product Quantity Not Available !");
+                        Cart dbCart = (Cart) s.createCriteria(Cart.class)
+                                .add(Restrictions.eq("user", user))
+                                .add(Restrictions.eq("product", product))
+                                .setMaxResults(1).uniqueResult();
+                        if (dbCart == null) {
+                            sessionCart.setUser(user);
+                            s.save(sessionCart);
+                        } else {
+                            int newQy = Integer.parseInt(sessionCart.getQty()) + Integer.parseInt(dbCart.getQty());
+                            if (newQy <= Integer.parseInt(product.getQty())) {
+                                dbCart.setQty(String.valueOf(newQy));
+                            }
+                        }
                     }
-
+                    tr.commit();
+                } catch (RuntimeException e) {
+                    tr.rollback();
+                    throw e;
+                } finally {
+                    s.close();
                 }
                 request.getSession().setAttribute("sessionCart", null);
             }

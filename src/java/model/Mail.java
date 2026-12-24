@@ -12,10 +12,15 @@ import javax.mail.internet.MimeMessage;
 
 public class Mail {
 
-    private static final String APP_EMAIL = "amaannaleem2006@gmail.com";
-    private static final String APP_PASSWORD = "";
+    private static final String APP_EMAIL = AppConfig.get("MAIL_EMAIL");
+    private static final String APP_PASSWORD = AppConfig.get("MAIL_PASSWORD");
 
     public static void sendMail(String email, String subject, String htmlContent) {
+
+        if (APP_EMAIL == null || APP_PASSWORD == null) {
+            System.err.println("Email not sent: MAIL_EMAIL and MAIL_PASSWORD are not set.");
+            return;
+        }
 
         Properties props = new Properties();
         props.put("mail.smtp.auth", "true");

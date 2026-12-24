@@ -13,6 +13,7 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import model.DemoMode;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
@@ -42,6 +43,8 @@ public class AddReview extends HttpServlet {
 
         if (user == null) {
             out.addProperty("message", "Sign in to leave a review.");
+        } else if (DemoMode.isDemoCustomer(user)) {
+            out.addProperty("message", "Create your own account to leave a review.");
         } else if (prId == null || !prId.matches("\\d+")) {
             out.addProperty("message", "That product could not be identified.");
         } else if (rating < 1 || rating > 5) {

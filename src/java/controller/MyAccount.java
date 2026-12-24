@@ -128,6 +128,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
+import model.DemoMode;
 import model.PasswordUtil;
 import model.Util;
 import org.hibernate.Session;
@@ -175,6 +176,8 @@ public class MyAccount extends HttpServlet {
 
         if (sessionUser == null) {
             responseObject.addProperty("message", "Please sign in first.");
+        } else if (DemoMode.isDemoCustomer(sessionUser)) {
+            responseObject.addProperty("message", "The demo account cannot be changed.");
         } else if (fullName.isEmpty()) {
             responseObject.addProperty("message", "You forgot to enter your first name.");
         } else if (crntPassword.isEmpty()) {
